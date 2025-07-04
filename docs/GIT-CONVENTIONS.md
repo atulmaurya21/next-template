@@ -12,11 +12,11 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/) for clarity 
 
 ```
 
-<type>\[optional scope]: <short summary>
+<type>[optional scope]: <short summary>
 
-\[optional body]
+[optional body]
 
-\[optional footer(s)]
+[optional footer(s)]
 
 ````
 
