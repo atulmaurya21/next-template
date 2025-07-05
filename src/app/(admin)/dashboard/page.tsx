@@ -1,0 +1,174 @@
+"use client"
+
+import { SidebarTrigger } from "@qcVkyc/components/ui/sidebar"
+import { Card, CardContent, CardHeader, CardTitle } from "@qcVkyc/components/ui/card"
+import { Badge } from "@qcVkyc/components/ui/badge"
+import { Avatar, AvatarFallback } from "@qcVkyc/components/ui/avatar"
+import { Button } from "@qcVkyc/components/ui/button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@qcVkyc/components/ui/dropdown-menu"
+import { User, Settings, LogOut, TrendingUp, TrendingDown } from "lucide-react"
+import { useEffect, useState } from "react"
+
+export default function DashboardPage() {
+  const [userName, setUserName] = useState("")
+  const [userEmail, setUserEmail] = useState("")
+
+  useEffect(() => {
+    
+    const name = localStorage.getItem("userName") || "user"
+    const email = localStorage.getItem("userEmail") || "user@example.com"
+    setUserName(name)
+    setUserEmail(email)
+  }, [])
+
+  const getInitials = (email: string) => {
+    
+    return email.charAt(0).toUpperCase()
+  }
+
+  return (
+    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
+      <div className="flex items-center justify-between space-y-2">
+        <div className="flex items-center space-x-2">
+          <SidebarTrigger />
+          <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+        </div>
+        <div className="flex items-center space-x-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback className="bg-blue-600 text-white">{getInitials(userEmail)}</AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end" forceMount>
+              <DropdownMenuItem>
+                <User className="mr-2 h-4 w-4" />
+                <span>Profile</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Settings className="mr-2 h-4 w-4" />
+                <span>Settings</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  
+                  localStorage.removeItem("isAuthenticated")
+                  localStorage.removeItem("userEmail")
+                  localStorage.removeItem("userName")
+                  
+                  window.location.href = "/login"
+                }}
+              >
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Logout</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="text-sm text-muted-foreground">
+          <span className="text-blue-600">Dashboard</span> / Home
+        </div>
+
+        <div className="space-y-4">
+          <div>
+            <h1 className="text-2xl font-bold">Welcome back, {userName}!</h1>
+            <p className="text-muted-foreground">Here's what's happening with your projects today.</p>
+          </div>
+
+          {/* Cards */}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">TOTAL USERS</CardTitle>
+                <Badge variant="secondary" className="text-green-600 bg-green-100">
+                  
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold"></div>
+                <div className="flex items-center text-xs text-green-600">
+                  {/* <TrendingUp className="mr-1 h-3 w-3" /> */}
+                  
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">ACTIVE SESSIONS</CardTitle>
+                <Badge variant="secondary" className="text-green-600 bg-green-100">
+                  
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold"></div>
+                <div className="flex items-center text-xs text-green-600">
+                  {/* <TrendingUp className="mr-1 h-3 w-3" /> */}
+                 
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">STORAGE USED</CardTitle>
+                <Badge variant="secondary" className="text-red-600 bg-red-100">
+                  
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold"></div>
+                <div className="flex items-center text-xs text-red-600">
+                  {/* <TrendingDown className="mr-1 h-3 w-3" /> */}
+                 
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">TOTAL REVENUE</CardTitle>
+                <Badge variant="secondary" className="text-green-600 bg-green-100">
+                  
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold"></div>
+                <div className="flex items-center text-xs text-green-600">
+                  {/* <TrendingUp className="mr-1 h-3 w-3" /> */}
+                  
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Recent Activity and Upcoming Tasks */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent className="flex items-center justify-center h-32">
+                <p className="text-muted-foreground text-sm">No recent activity</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Upcoming Tasks</CardTitle>
+              </CardHeader>
+              <CardContent className="flex items-center justify-center h-32">
+                <p className="text-muted-foreground text-sm">No upcoming tasks</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
