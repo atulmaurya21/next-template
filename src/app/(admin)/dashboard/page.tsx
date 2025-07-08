@@ -1,14 +1,16 @@
 "use client"
 
-import { SidebarTrigger } from "@qcVkyc/components/ui/Sidebar"
-import { Card, CardContent, CardHeader, CardTitle } from "@qcVkyc/components/ui/Card"
-import { Badge } from "@qcVkyc/components/ui/Badge"
-import { Avatar, AvatarFallback } from "@qcVkyc/components/ui/Avatar"
-import Button from "@qcVkyc/components/ui/Button"
+import { SidebarTrigger } from "@qcVkyc/components/ui/sidebar"
+import { Card, CardContent, CardHeader, CardTitle } from "@qcVkyc/components/ui/card"
+
+
+import Button from "@qcVkyc/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@qcVkyc/components/ui/DropdownMenu"
 import { User, Lock, LogOut } from "lucide-react"
 import { useEffect, useState } from "react"
 import ChangePasswordModal from "@qcVkyc/components/ui/ChangePasswordModal";
+import Badge from "@qcVkyc/components/ui/badge"
+import Avatar, { AvatarFallback } from "@qcVkyc/components/ui/avatar"
 
 
 export default function DashboardPage() {

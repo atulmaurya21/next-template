@@ -4,18 +4,18 @@ import { PanelLeftIcon } from "lucide-react"
 
 import { useIsMobile } from "@qcVkyc/hooks/use-mobile"
 import { cn } from "@qcVkyc/lib/utils"
-import Button from "@qcVkyc/components/ui/Button"
-import { Input } from "@qcVkyc/components/ui/Input"
-import Separator from "@qcVkyc/components/ui/Separator"
+import Button from "@qcVkyc/components/ui/button"
+import { Input } from "@qcVkyc/components/ui/input"
+
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@qcVkyc/components/ui/Sheet"
+} from "@qcVkyc/components/ui/sheet"
 import { Skeleton } from "@qcVkyc/components/ui/Skeleton"
-import { Tooltip } from "@qcVkyc/components/ui/Tooltip"
+import { Tooltip } from "@qcVkyc/components/ui/tooltip"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -638,6 +638,7 @@ function SidebarMenuSubItem({
 }
 
 import Link from 'next/link';
+import Separator from "./separator"
 
 function SidebarMenuSubButton({
   size = "md",

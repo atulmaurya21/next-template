@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef} from "react";
-import Button from '@qcVkyc/components/ui/NewButton';
+import Button from '@qcVkyc/components/ui/newButton';
 
 export default function OtpVerification() {
   const inputRefs = [
