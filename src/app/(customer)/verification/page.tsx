@@ -1,9 +1,9 @@
 'use client';
 import Link from "next/link";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import WaitingScreen from '@qcVkyc/components/layout/WaitingScreen';
-import Button from '@qcVkyc/components/ui/newButton';
+import Button from '@qcVkyc/components/ui/NewButton';
 
 export default function Home() {
   const router = useRouter();
@@ -20,7 +20,11 @@ export default function Home() {
   }, [router]);
 
   if (!showContent) {
-    return <WaitingScreen />;
+    return (
+      <Suspense fallback={<div>Loading...</div>}>
+        <WaitingScreen />
+      </Suspense>
+    );
   }
 
   const handleLanguageSelect = (lang: string) => {
@@ -28,7 +32,9 @@ export default function Home() {
   };
 
   const handleNext = () => {
-    localStorage.setItem('selectedLanguage', selectedLanguage);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('selectedLanguage', selectedLanguage);
+    }
   };
 
   return (

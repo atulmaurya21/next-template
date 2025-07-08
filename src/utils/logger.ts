@@ -5,7 +5,7 @@
  */
 
 // Log levels
-export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+export type LogLevel = "debug" | "info" | "warn" | "error";
 
 interface LogOptions {
   context?: Record<string, unknown>;
@@ -23,21 +23,17 @@ function format(level: LogLevel, message: string, opts?: LogOptions) {
 const logger = {
   debug: (msg: string, opts?: LogOptions) => {
     if (process.env.NODE_ENV !== 'production') {
-      // eslint-disable-next-line no-console
-      console.debug(format('debug', msg, opts));
+      console.debug(format("debug", msg, opts));
     }
   },
   info: (msg: string, opts?: LogOptions) => {
-    // eslint-disable-next-line no-console
-    console.info(format('info', msg, opts));
+    console.info(format("info", msg, opts));
   },
   warn: (msg: string, opts?: LogOptions) => {
-    // eslint-disable-next-line no-console
-    console.warn(format('warn', msg, opts));
+    console.warn(format("warn", msg, opts));
   },
   error: (msg: string, opts?: LogOptions) => {
-    // eslint-disable-next-line no-console
-    console.error(format('error', msg, opts));
+    console.error(format("error", msg, opts));
     // TODO: send errors to remote service here
   },
 };

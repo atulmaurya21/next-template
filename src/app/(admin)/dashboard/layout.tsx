@@ -3,8 +3,9 @@
 import type React from "react"
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { SidebarProvider } from "@qcVkyc/components/ui/sidebar"
-import { AppSidebar } from "@qcVkyc/components/layout/app-sidebar"
+import { SidebarProvider } from "@qcVkyc/components/ui/Sidebar"
+import AppSidebar from "@qcVkyc/components/layout/AppSidebar"
+
 
 export default function DashboardLayout({
   children,

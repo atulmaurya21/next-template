@@ -34,13 +34,13 @@ const LivenessCheck: React.FC = () => {
     };
   }, [isCentered, countdown]);
 
-  const handleUserPosition = () => {
+  const handleUserPosition = React.useCallback(() => {
     // Simulate face position check (replace with real logic)
     const randomCentered = Math.random() > 0.6;
     setIsCentered(randomCentered);
 
     if (isVerified) {
-      setInstruction('Verification completed ✅');
+      setInstruction('Verification completed');
       return;
     }
 
@@ -51,12 +51,12 @@ const LivenessCheck: React.FC = () => {
       setInstruction('Position your face inside the circle');
       setCountdown(null);
     }
-  };
+  }, [isVerified, countdown]);
 
   useEffect(() => {
     const interval = setInterval(handleUserPosition, 1000);
     return () => clearInterval(interval);
-  }, [countdown, isVerified]);
+  }, [handleUserPosition]);
 
   return (
     <div className="flex flex-col items-center justify-center h-screen bg-white p-4">

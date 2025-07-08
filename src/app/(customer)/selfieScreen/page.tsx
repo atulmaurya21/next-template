@@ -5,7 +5,7 @@ import Webcam from 'react-webcam';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { FaCheck, FaTimes, FaArrowRight } from 'react-icons/fa';
-import Button from '@qcVkyc/components/ui/newButton';
+import Button from '@qcVkyc/components/ui/NewButton';
 
 export default function SelfieCapturePage() {
   const webcamRef = useRef<Webcam>(null);
@@ -68,7 +68,7 @@ export default function SelfieCapturePage() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 py-10">
-      <h2 className="text-xl font-semibold text-[#2F4CDD] mb-2">Look's good?</h2>
+      <h2 className="text-xl font-semibold text-[#2F4CDD] mb-2">Look&apos;s good?</h2>
       <p className="text-sm text-gray-600 mb-6">Center your face and tap the check icon</p>
 
       {/* Selfie Circle */}

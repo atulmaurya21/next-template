@@ -1,51 +1,48 @@
-import * as React from "react"
-import * as AvatarPrimitive from "@radix-ui/react-avatar"
+import * as React from "react";
+import { cn } from "@qcVkyc/lib/utils";
 
-import { cn } from "@qcVkyc/lib/utils"
-
-function Avatar({
-  className,
-  ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Root>) {
+// Avatar container
+export default function Avatar({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <AvatarPrimitive.Root
+    <div
       data-slot="avatar"
-      className={cn(
-        "relative flex size-8 shrink-0 overflow-hidden rounded-full",
-        className
-      )}
+      className={cn("relative flex size-8 shrink-0 overflow-hidden rounded-full", className)}
       {...props}
-    />
-  )
+    >
+      {children}
+    </div>
+  );
 }
 
-function AvatarImage({
-  className,
-  ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+// Avatar image
+import Image from "next/image";
+
+type AvatarImageProps = Omit<React.ComponentProps<typeof Image>, "ref"> & { alt?: string };
+
+function AvatarImage({ className, alt = "Avatar", src, ...props }: AvatarImageProps) {
+  if (!src) return null;
   return (
-    <AvatarPrimitive.Image
+    <Image
       data-slot="avatar-image"
-      className={cn("aspect-square size-full", className)}
+      className={cn("aspect-square size-full object-cover", className)}
+      alt={alt}
+      src={src}
       {...props}
     />
-  )
+  );
 }
 
-function AvatarFallback({
-  className,
-  ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+// Avatar fallback (shows initials or icon if image fails)
+function AvatarFallback({ className, children, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
-    <AvatarPrimitive.Fallback
+    <span
       data-slot="avatar-fallback"
-      className={cn(
-        "bg-muted flex size-full items-center justify-center rounded-full",
-        className
-      )}
+      className={cn("bg-muted flex size-full items-center justify-center rounded-full text-xs font-medium text-muted-foreground", className)}
       {...props}
-    />
-  )
+    >
+      {children}
+    </span>
+  );
 }
 
-export { Avatar, AvatarImage, AvatarFallback }
+export { Avatar, AvatarImage, AvatarFallback };

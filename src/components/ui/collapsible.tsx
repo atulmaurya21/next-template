@@ -1,31 +1,43 @@
-import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
+import React, { useState } from "react";
 
-function Collapsible({
-  ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
+export default function Collapsible({
+  children,
+  defaultOpen = false,
+  className = "",
+}: {
+  children: (props: {
+    open: boolean;
+    setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  }) => React.ReactNode;
+  defaultOpen?: boolean;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return <div className={className}>{children({ open, setOpen })}</div>;
 }
 
-function CollapsibleTrigger({
-  ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {
+export function CollapsibleTrigger({ children, open, setOpen, className = "" }: {
+  children: React.ReactNode;
+  open: boolean;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  className?: string;
+}) {
   return (
-    <CollapsiblePrimitive.CollapsibleTrigger
-      data-slot="collapsible-trigger"
-      {...props}
-    />
-  )
+    <button
+      className={className}
+      aria-expanded={open}
+      onClick={() => setOpen((v) => !v)}
+      type="button"
+    >
+      {children}
+    </button>
+  );
 }
 
-function CollapsibleContent({
-  ...props
-}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {
-  return (
-    <CollapsiblePrimitive.CollapsibleContent
-      data-slot="collapsible-content"
-      {...props}
-    />
-  )
+export function CollapsibleContent({ children, open, className = "" }: {
+  children: React.ReactNode;
+  open: boolean;
+  className?: string;
+}) {
+  return open ? <div className={className}>{children}</div> : null;
 }
-
-export { Collapsible, CollapsibleTrigger, CollapsibleContent }

@@ -1,15 +1,21 @@
 "use client"
 
-import { SidebarTrigger } from "@qcVkyc/components/ui/sidebar"
-import { Card, CardContent, CardHeader, CardTitle } from "@qcVkyc/components/ui/card"
-import { Badge } from "@qcVkyc/components/ui/badge"
-import { Avatar, AvatarFallback } from "@qcVkyc/components/ui/avatar"
-import { Button } from "@qcVkyc/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@qcVkyc/components/ui/dropdown-menu"
-import { User, Settings, LogOut, TrendingUp, TrendingDown } from "lucide-react"
+import { SidebarTrigger } from "@qcVkyc/components/ui/Sidebar"
+import { Card, CardContent, CardHeader, CardTitle } from "@qcVkyc/components/ui/Card"
+import { Badge } from "@qcVkyc/components/ui/Badge"
+import { Avatar, AvatarFallback } from "@qcVkyc/components/ui/Avatar"
+import Button from "@qcVkyc/components/ui/Button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@qcVkyc/components/ui/DropdownMenu"
+import { User, Lock, LogOut } from "lucide-react"
 import { useEffect, useState } from "react"
+import ChangePasswordModal from "@qcVkyc/components/ui/ChangePasswordModal";
+
 
 export default function DashboardPage() {
+
+
+
+
   const [userName, setUserName] = useState("")
   const [userEmail, setUserEmail] = useState("")
 
@@ -26,6 +32,9 @@ export default function DashboardPage() {
     return email.charAt(0).toUpperCase()
   }
 
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
+
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -34,30 +43,32 @@ export default function DashboardPage() {
           <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
         </div>
         <div className="flex items-center space-x-2">
-          <DropdownMenu>
+          <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                <Avatar className="h-8 w-8">
-                  <AvatarFallback className="bg-blue-600 text-white">{getInitials(userEmail)}</AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end" forceMount>
-              <DropdownMenuItem>
-                <User className="mr-2 h-4 w-4" />
-                <span>Profile</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings className="mr-2 h-4 w-4" />
-                <span>Settings</span>
+  <Button variant="ghost" className="relative h-8 w-8 rounded-full select-none">
+    <Avatar className="h-8 w-8">
+      <AvatarFallback className="bg-blue-600 text-white">{getInitials(userEmail)}</AvatarFallback>
+    </Avatar>
+  </Button>
+</DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end">
+              <DropdownMenuItem onClick={() => {
+  setDropdownOpen(false);
+  window.location.href = "/profile";
+}}>
+  <User className="mr-2 h-4 w-4" />
+  <span>Profile</span>
+</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => { setShowChangePassword(true); setDropdownOpen(false); }}>
+                <Lock className="mr-2 h-4 w-4" />
+                <span>Change Password</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => {
-                  
+                  setDropdownOpen(false);
                   localStorage.removeItem("isAuthenticated")
                   localStorage.removeItem("userEmail")
                   localStorage.removeItem("userName")
-                  
                   window.location.href = "/login"
                 }}
               >
@@ -65,6 +76,7 @@ export default function DashboardPage() {
                 <span>Logout</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
+            <ChangePasswordModal open={showChangePassword} onClose={() => setShowChangePassword(false)} />
           </DropdownMenu>
         </div>
       </div>
@@ -77,7 +89,7 @@ export default function DashboardPage() {
         <div className="space-y-4">
           <div>
             <h1 className="text-2xl font-bold">Welcome back, {userName}!</h1>
-            <p className="text-muted-foreground">Here's what's happening with your projects today.</p>
+            <p className="text-muted-foreground">Here&apos;s what&apos;s happening with your projects today.</p>
           </div>
 
           {/* Cards */}
@@ -169,6 +181,9 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+
     </div>
   )
 }
+

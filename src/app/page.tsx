@@ -1,6 +1,6 @@
-import { Button } from "@qcVkyc/components/ui/button"
-import { Card, CardContent } from "@qcVkyc/components/ui/card"
-import { Input } from "@qcVkyc/components/ui/input"
+import Button from "@qcVkyc/components/ui/Button"
+import { Card, CardContent } from "@qcVkyc/components/ui/Card"
+import { Input } from "@qcVkyc/components/ui/Input"
 import Link from "next/link"
 import { Users, Bell, UserCheck, Video, Eye, FileText, Shield, Zap, Smartphone } from "lucide-react"
 import Image from "next/image"
@@ -47,7 +47,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="relative">
-            <img src="/assets/images/landing-pic.jpg" alt="Team collaboration" className="rounded-lg shadow-xl w-full h-auto" />
+            <Image src="/assets/images/landing-pic.jpg" alt="Team collaboration" className="rounded-lg shadow-xl w-full h-auto" width={800} height={400} />
             </div>
           </div>
         </div>

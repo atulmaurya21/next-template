@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@qcVkyc/lib/utils"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+export default function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"

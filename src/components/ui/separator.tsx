@@ -1,26 +1,20 @@
-import * as React from "react"
-import * as SeparatorPrimitive from "@radix-ui/react-separator"
+import React from "react";
 
-import { cn } from "@qcVkyc/lib/utils"
-
-function Separator({
-  className,
-  orientation = "horizontal",
-  decorative = true,
-  ...props
-}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
-  return (
-    <SeparatorPrimitive.Root
-      data-slot="separator"
-      decorative={decorative}
-      orientation={orientation}
-      className={cn(
-        "bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px",
-        className
-      )}
-      {...props}
-    />
-  )
+// Simple utility for merging class names
+function cn(...classes: string[]) {
+  return classes.filter(Boolean).join(" ");
 }
 
-export { Separator }
+export default function Separator({
+  className = "",
+  orientation = "horizontal",
+}: {
+  className?: string;
+  orientation?: "horizontal" | "vertical";
+}) {
+  return orientation === "vertical" ? (
+    <div className={cn("w-px h-full bg-gray-200", className)} aria-orientation="vertical" />
+  ) : (
+    <div className={cn("h-px w-full bg-gray-200", className)} aria-orientation="horizontal" />
+  );
+}

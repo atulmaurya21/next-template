@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import Webcam from 'react-webcam';
+import React, {useState } from 'react';
+
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { FaCheck, FaTimes, FaArrowRight } from 'react-icons/fa';
-import Button from '@qcVkyc/components/ui/newButton';
+import { FaArrowRight } from 'react-icons/fa';
+import Button from '@qcVkyc/components/ui/NewButton';
 
 const questions = [
   "I have agreed to pay Single premium of ₹50000* for _____ .",
@@ -21,33 +20,10 @@ const questions = [
 ];
 
 export default function SelfieCapturePage() {
-  const webcamRef = useRef<Webcam>(null);
-  const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [capturedBlob, setCapturedBlob] = useState<string | null>(null);
+  
+  
   const [responses, setResponses] = useState<Record<number, string>>({});
   const router = useRouter();
-
-  const capture = () => {
-    const video = webcamRef.current?.video;
-    if (!video) return;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const context = canvas.getContext('2d');
-    if (context) {
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const image = canvas.toDataURL('image/jpeg', 1.0);
-      setImageSrc(image);
-    }
-  };
-
-  const retake = () => setImageSrc(null);
-
-  const confirm = () => {
-    localStorage.setItem('capturedSelfie', imageSrc || '');
-    router.push('/selfie-preview');
-  };
 
   const handleResponse = (index: number, value: string) => {
     setResponses({ ...responses, [index]: value });

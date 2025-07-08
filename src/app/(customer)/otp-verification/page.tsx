@@ -1,12 +1,16 @@
 'use client'
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import Button from '@qcVkyc/components/ui/newButton';
+import { useRef} from "react";
+import Button from '@qcVkyc/components/ui/NewButton';
 
 export default function OtpVerification() {
-  const inputRefs = Array(4).fill(null).map(() => useRef<HTMLInputElement>(null));
-  const [otp, setOtp] = useState<string[]>(Array(4).fill(''));
+  const inputRefs = [
+    useRef<HTMLInputElement>(null),
+    useRef<HTMLInputElement>(null),
+    useRef<HTMLInputElement>(null),
+    useRef<HTMLInputElement>(null),
+  ];
 
   const handleInput = (index: number) => {
     const currentInput = inputRefs[index].current;
@@ -64,11 +68,6 @@ export default function OtpVerification() {
                         const value = e.target.value;
                         if (value && value.length === 1) {
                           handleInput(index);
-                          setOtp(prev => {
-                            const newOtp = [...prev];
-                            newOtp[index] = value;
-                            return newOtp;
-                          });
                         }
                       }}
                       onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -88,7 +87,7 @@ export default function OtpVerification() {
             {/* Resend and Call */}
             <div className="mt-6 text-center text-sm text-[#6B7280] space-y-2">
               <p className="inline-flex items-center gap-2">
-                <span>Didn't receive the OTP?</span>
+                <span>Didn&apos;t receive the OTP?</span>
                 <span className="text-[#2F4CDD] cursor-pointer underline hover:text-[#2F4CDD]/90">Resend</span>
               </p>
               <p className="inline-flex items-center gap-2">
@@ -102,7 +101,7 @@ export default function OtpVerification() {
               <label className="flex items-start gap-2">
                 <input type="checkbox" className="mt-1 accent-[#2F4CDD]" />
                 <span className="flex flex-col">
-                  <span>I'm aware that suitability information has been collected from me and in person recommendation on purchase of life insurance product has been made.</span>
+                  <span>I&apos;m aware that suitability information has been collected from me and in person recommendation on purchase of life insurance product has been made.</span>
                   <a href="#" className="text-[#2F4CDD] text-sm hover:text-[#2F4CDD]/90">Read more</a>
                 </span>
               </label>
