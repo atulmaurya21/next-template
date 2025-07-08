@@ -28,7 +28,6 @@ WORKDIR /app
 
 # Set NODE_ENV to production
 ENV NODE_ENV=production
-ENV PORT=3000
 
 # Create a non-root user
 RUN addgroup --system --gid 1001 nodejs

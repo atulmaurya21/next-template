@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
     output: 'standalone',
     outputFileTracingRoot: '/app',
   }),
+  // Configure the server to use the PORT environment variable
+  serverRuntimeConfig: {
+    // Will only be available on the server side
+  },
+  publicRuntimeConfig: {
+    // Will be available on both server and client
+    port: process.env.PORT || 3000,
+  },
   experimental: {
     // Add experimental flags here if needed
   },

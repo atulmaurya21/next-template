@@ -8,8 +8,11 @@ $ErrorActionPreference = "Stop"
 # Configuration
 $IMAGE_NAME = "kyc-web-app"
 $CONTAINER_NAME = "kyc-web-app-container"
-$PORT = 3000
-$ENV_FILE = ".env.local"
+$ENV_FILE = ".env.uat"
+
+# Default port if not specified in .env.uat
+$DEFAULT_PORT = 3000
+$PORT = $DEFAULT_PORT
 
 # Function to display colored output
 function Write-Info {
@@ -53,33 +56,44 @@ if ($existingImages) {
     docker rmi -f $existingImages 2>&1 | Out-Null
 }
 
-# Build the Docker image
-Write-Info "Building Docker image: $IMAGE_NAME"
+# Build the Docker image from the project root directory
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Write-Info "Building Docker image: $IMAGE_NAME from $projectRoot"
 try {
-    docker build --no-cache -t $IMAGE_NAME .
+    # Change to project root and build from there
+    Push-Location $projectRoot
+    docker build --no-cache -t $IMAGE_NAME -f docker/Dockerfile .
     if ($LASTEXITCODE -ne 0) { throw "Docker build failed" }
+    Pop-Location
     Write-Success "Docker image built successfully"
 } catch {
+    Pop-Location -ErrorAction SilentlyContinue
     Write-ErrorMsg "Failed to build Docker image. Error: $_"
     exit 1
 }
 
 # Prepare environment variables
 $envArgs = @()
+
+# Load environment variables
 if (Test-Path $ENV_FILE) {
     Write-Info "Loading environment variables from $ENV_FILE"
     Get-Content $ENV_FILE | ForEach-Object {
         $name, $value = $_ -split '=', 2
         if ($name -and $value) {
+            if ($name -eq "PORT") {
+                $script:PORT = $value.Trim()
+                Write-Info "Using port from $($ENV_FILE): $($PORT)"
+            }
             $envArgs += "-e ${name}=${value}"
         }
     }
 } else {
-    Write-Info "No .env.local file found. Running with default environment variables."
+    Write-Info "No $ENV_FILE file found. Using default port: $PORT"
 }
 
 # Run the container
-Write-Info "Starting container: $CONTAINER_NAME"
+Write-Info "Starting container: $CONTAINER_NAME on port $PORT"
 try {
     # Remove container if it exists
     if (docker ps -a --format '{{.Names}}' | Select-String -Pattern "^$CONTAINER_NAME$") {
@@ -87,9 +101,12 @@ try {
         docker rm $CONTAINER_NAME 2>&1 | Out-Null
     }
 
+    # Ensure PORT is passed to the container
+    $envArgs = @("-e PORT=${PORT}") + $envArgs | Where-Object { $_ -ne "-e PORT=" }
+    
     # Run the container
     $envArgsString = $envArgs -join ' '
-    $command = "docker run -d --name ${CONTAINER_NAME} -p ${PORT}:3000 ${envArgsString} ${IMAGE_NAME}"
+    $command = "docker run -d --name ${CONTAINER_NAME} -p ${PORT}:${PORT} ${envArgsString} ${IMAGE_NAME}"
     Invoke-Expression $command
     
     # Wait for container to start
