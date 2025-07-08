@@ -3,13 +3,14 @@
 import type React from "react"
 
 import { useState } from "react"
-import Button from "@qcVkyc/components/ui/Button"
-import { Input } from "@qcVkyc/components/ui/Input"
-import { Label } from "@qcVkyc/components/ui/Label"
-import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/Card"
+import Button from "@qcVkyc/components/ui/button"
+
+import { Label } from "@qcVkyc/components/ui/label"
+import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/card"
 import Link from "next/link"
 import { ArrowLeft, CheckCircle } from "lucide-react"
 import Image from "next/image"
+import Input from "@qcVkyc/components/ui/input"
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("")
