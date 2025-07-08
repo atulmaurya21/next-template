@@ -14,7 +14,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@qcVkyc/components/ui/sheet"
-import { Skeleton } from "@qcVkyc/components/ui/Skeleton"
 import { Tooltip } from "@qcVkyc/components/ui/tooltip"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
@@ -639,6 +638,7 @@ function SidebarMenuSubItem({
 
 import Link from 'next/link';
 import Separator from "./separator"
+import { Skeleton } from "./skeleton"
 
 function SidebarMenuSubButton({
   size = "md",
