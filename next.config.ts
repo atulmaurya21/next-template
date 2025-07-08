@@ -7,6 +7,11 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 const nextConfig: NextConfig = {
   /* config options here */
   // You can add more performance-related Next.js options here
+  output: 'standalone',
+  outputFileTracingRoot: '/app',
+  experimental: {
+    // Add experimental flags here if needed
+  },
 };
 
 export default withBundleAnalyzer(nextConfig);
