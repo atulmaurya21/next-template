@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { encryptAES256, decryptAES256 } from '../utils/crypto';
+import { create } from "zustand";
+import { encryptAES256, decryptAES256 } from "../utils/crypto";
 
 interface AppState {
   user: string | null;
@@ -8,7 +8,7 @@ interface AppState {
   setLang: (lang: string) => void;
 }
 
-const STORAGE_KEY = 'app_store';
+const STORAGE_KEY = "app_store";
 
 function saveToStorage(state: AppState) {
   if (typeof window === 'undefined') return;
@@ -33,7 +33,7 @@ function loadFromStorage(): Partial<AppState> {
 export const useAppStore = create<AppState>((set, get) => ({
   ...{
     user: null,
-    lang: 'en',
+    lang: "en",
   },
   ...loadFromStorage(),
   setUser: (user) => {

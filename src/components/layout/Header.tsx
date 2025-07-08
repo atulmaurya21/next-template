@@ -1,26 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+
 import Image from 'next/image';
 
-interface NavItem {
-  name: string;
-  href: string;
-}
+
 
 interface HeaderProps {
   title?: string;
 }
 
 const Header = ({ title }: HeaderProps) => {
-  const pathname = usePathname();
-  
-  const navItems: NavItem[] = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-  ];
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">

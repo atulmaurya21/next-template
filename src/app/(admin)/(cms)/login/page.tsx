@@ -3,11 +3,11 @@
 import type React from "react"
 
 import { useState } from "react"
-import { Button } from "@qcVkyc/components/ui/button"
-import { Input } from "@qcVkyc/components/ui/input"
-import { Label } from "@qcVkyc/components/ui/label"
-import { Checkbox } from "@qcVkyc/components/ui/checkbox"
-import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/card"
+import Button from "@qcVkyc/components/ui/Button"
+import { Input } from "@qcVkyc/components/ui/Input"
+import { Label } from "@qcVkyc/components/ui/Label"
+import { Checkbox } from "@qcVkyc/components/ui/Checkbox"
+import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/Card"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Eye, EyeOff } from "lucide-react"
@@ -107,7 +107,7 @@ export default function LoginPage() {
                 <Checkbox
                   id="remember"
                   checked={rememberMe}
-                  onCheckedChange={(checked) => setRememberMe(checked as boolean)}
+                  onChange={(event) => setRememberMe(event.target.checked)}
                 />
                 <Label htmlFor="remember" className="text-sm">
                   Remember me

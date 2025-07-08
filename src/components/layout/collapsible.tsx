@@ -1,9 +1,4 @@
-import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
+import Collapsible, { CollapsibleTrigger, CollapsibleContent } from "../ui/Collapsible";
 
-const Collapsible = CollapsiblePrimitive.Root
-
-const CollapsibleTrigger = CollapsiblePrimitive.CollapsibleTrigger
-
-const CollapsibleContent = CollapsiblePrimitive.CollapsibleContent
-
-export { Collapsible, CollapsibleTrigger, CollapsibleContent }
+export { Collapsible, CollapsibleTrigger, CollapsibleContent };
+export default Collapsible;

@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, type ForwardedRef, type ButtonHTMLAttributes } from 'react';
+import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import clsx from 'clsx'; // optional, helpful for cleaner classes
 import Loader from '@qcVkyc/components/shared/Loader';
 
@@ -8,7 +8,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'round';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
-  loadingText?: string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 }
@@ -26,11 +25,10 @@ const sizes = {
   lg: 'px-6 py-3 text-base',
 };
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
+const NewButton = forwardRef<HTMLButtonElement, ButtonProps>(({
   variant = 'primary',
   size = 'md',
   isLoading = false,
-  loadingText = 'Loading...',
   leftIcon,
   rightIcon,
   className = '',
@@ -71,6 +69,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   );
 });
 
-Button.displayName = 'Button';
+NewButton.displayName = 'NewButton';
 
-export default Button;
+export default NewButton;

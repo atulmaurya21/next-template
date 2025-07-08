@@ -8,13 +8,13 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
+
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@qcVkyc/components/ui/sidebar"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@qcVkyc/components/ui/collapsible"
+} from "@qcVkyc/components/ui/Sidebar"
+import Collapsible, { CollapsibleContent, CollapsibleTrigger } from "@qcVkyc/components/ui/Collapsible"
 import {
   LayoutDashboard,
   Cloud,
@@ -32,8 +32,8 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 
-export function AppSidebar() {
-  const [openItems, setOpenItems] = useState<string[]>(["aws", "ocr"])
+export default function AppSidebar() {
+  const [openItems] = useState<string[]>(["aws", "ocr"])
   const [userName, setUserName] = useState("")
   const [userEmail, setUserEmail] = useState("")
 
@@ -45,9 +45,6 @@ export function AppSidebar() {
     setUserEmail(email)
   }, [])
 
-  const toggleItem = (item: string) => {
-    setOpenItems((prev) => (prev.includes(item) ? prev.filter((i) => i !== item) : [...prev, item]))
-  }
 
   const getInitials = (email: string) => {
     
@@ -68,12 +65,10 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/dashboard">
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>Dashboard</span>
-                  </Link>
-                </SidebarMenuButton>
+                <Link href="/dashboard" className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Dashboard</span>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
@@ -84,161 +79,137 @@ export function AppSidebar() {
           <SidebarGroupLabel>CLOUD SERVICES</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <Collapsible open={openItems.includes("aws")} onOpenChange={() => toggleItem("aws")}>
+              <Collapsible defaultOpen={openItems.includes("aws")}>{({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                 <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
+                  <CollapsibleTrigger open={open} setOpen={setOpen}>
+                    <span className="flex items-center w-full px-2 py-1 cursor-pointer select-none">
                       <Cloud className="w-4 h-4" />
-                      <span>AWS</span>
+                      <span className="ml-2">AWS</span>
                       <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-                    </SidebarMenuButton>
+                    </span>
                   </CollapsibleTrigger>
-                  <CollapsibleContent>
+                  <CollapsibleContent open={open}>
                     <SidebarMenuSub>
-                      <Collapsible open={openItems.includes("s3")} onOpenChange={() => toggleItem("s3")}>
+                      <Collapsible defaultOpen={openItems.includes("s3")}>{({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                         <SidebarMenuSubItem>
-                          <CollapsibleTrigger asChild>
+                          <CollapsibleTrigger open={open} setOpen={setOpen}>
                             <SidebarMenuSubButton>
                               <HardDrive className="w-4 h-4" />
                               <span>Amazon S3</span>
                               <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
                             </SidebarMenuSubButton>
                           </CollapsibleTrigger>
-                          <CollapsibleContent>
+                          <CollapsibleContent open={open}>
                             <SidebarMenuSub className="ml-4">
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/s3/buckets">
-                                    <span>S31</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/s3/buckets">
+                                  <span>S31</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/s3/permissions">
-                                    <span>S32</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/s3/permissions">
+                                  <span>S32</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/s3/lifecycle">
-                                    <span>S33</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/s3/lifecycle">
+                                  <span>S33</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                             </SidebarMenuSub>
                           </CollapsibleContent>
                         </SidebarMenuSubItem>
-                      </Collapsible>
+                      )}</Collapsible>
 
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/aws/face-match">
-                            <Eye className="w-4 h-4" />
-                            <span>Face Match</span>
-                          </Link>
-                        </SidebarMenuSubButton>
+                        <SidebarMenuSubButton href="/dashboard/aws/face-match">
+  <Eye className="w-4 h-4" />
+  <span>Face Match</span>
+</SidebarMenuSubButton>
                       </SidebarMenuSubItem>
 
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/aws/face-detection">
-                            <Scan className="w-4 h-4" />
-                            <span>Face Detection</span>
-                          </Link>
-                        </SidebarMenuSubButton>
+                        <SidebarMenuSubButton href="/dashboard/aws/face-detection">
+  <Scan className="w-4 h-4" />
+  <span>Face Detection</span>
+</SidebarMenuSubButton>
                       </SidebarMenuSubItem>
 
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/aws/face-liveness">
-                            <Shield className="w-4 h-4" />
-                            <span>Face Liveness</span>
-                          </Link>
-                        </SidebarMenuSubButton>
+                        <SidebarMenuSubButton href="/dashboard/aws/face-liveness">
+  <Shield className="w-4 h-4" />
+  <span>Face Liveness</span>
+</SidebarMenuSubButton>
                       </SidebarMenuSubItem>
 
-                      <Collapsible open={openItems.includes("sns")} onOpenChange={() => toggleItem("sns")}>
+                      <Collapsible defaultOpen={openItems.includes("sns")}>{({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                         <SidebarMenuSubItem>
-                          <CollapsibleTrigger asChild>
+                          <CollapsibleTrigger open={open} setOpen={setOpen}>
                             <SidebarMenuSubButton>
                               <Bell className="w-4 h-4" />
                               <span>Amazon SNS</span>
                               <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
                             </SidebarMenuSubButton>
                           </CollapsibleTrigger>
-                          <CollapsibleContent>
+                          <CollapsibleContent open={open}>
                             <SidebarMenuSub className="ml-4">
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/sns/topics">
-                                    <span>Topics</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/sns/topics">
+                                  <span>Topics</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/sns/subscriptions">
-                                    <span>Subscriptions</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/sns/subscriptions">
+                                  <span>Subscriptions</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                             </SidebarMenuSub>
                           </CollapsibleContent>
                         </SidebarMenuSubItem>
-                      </Collapsible>
+                      )}</Collapsible>
 
-                      <Collapsible open={openItems.includes("sqs")} onOpenChange={() => toggleItem("sqs")}>
+                      <Collapsible defaultOpen={openItems.includes("sqs")}>{({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                         <SidebarMenuSubItem>
-                          <CollapsibleTrigger asChild>
+                          <CollapsibleTrigger open={open} setOpen={setOpen}>
                             <SidebarMenuSubButton>
                               <Server className="w-4 h-4" />
                               <span>Amazon SQS</span>
                               <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
                             </SidebarMenuSubButton>
                           </CollapsibleTrigger>
-                          <CollapsibleContent>
+                          <CollapsibleContent open={open}>
                             <SidebarMenuSub className="ml-4">
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/sqs/queues">
-                                    <span>Queues</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/sqs/queues">
+                                  <span>Queues</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                               <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/aws/sqs/dead-letter">
-                                    <span>Dead Letter Queues</span>
-                                  </Link>
+                                <SidebarMenuSubButton href="/dashboard/aws/sqs/dead-letter">
+                                  <span>Dead Letter Queues</span>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                             </SidebarMenuSub>
                           </CollapsibleContent>
                         </SidebarMenuSubItem>
-                      </Collapsible>
+                      )}</Collapsible>
                     </SidebarMenuSub>
                   </CollapsibleContent>
                 </SidebarMenuItem>
-              </Collapsible>
+              )}</Collapsible>
 
               <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/dashboard/azure">
-                    <Cloud className="w-4 h-4" />
-                    <span>Azure</span>
-                  </Link>
-                </SidebarMenuButton>
+                <Link href="/dashboard/azure" className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <Cloud className="w-4 h-4" />
+                  <span>Azure</span>
+                </Link>
               </SidebarMenuItem>
 
               <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <Link href="/dashboard/google-cloud">
-                    <Cloud className="w-4 h-4" />
-                    <span>Google Cloud</span>
-                  </Link>
-                </SidebarMenuButton>
+                <Link href="/dashboard/google-cloud" className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                  <Cloud className="w-4 h-4" />
+                  <span>Google Cloud</span>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
@@ -249,67 +220,61 @@ export function AppSidebar() {
           <SidebarGroupLabel>DOCUMENT PROCESSING</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <Collapsible open={openItems.includes("ocr")} onOpenChange={() => toggleItem("ocr")}>
+              <Collapsible defaultOpen={openItems.includes("ocr")}>
+                {({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                 <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
+                  <CollapsibleTrigger open={open} setOpen={setOpen}>
+                    <span className="flex items-center w-full px-2 py-1 cursor-pointer select-none">
                       <FileText className="w-4 h-4" />
-                      <span>OCR</span>
+                      <span className="ml-2">OCR</span>
                       <span className="ml-auto bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">2</span>
                       <ChevronDown className="ml-2 h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-                    </SidebarMenuButton>
+                    </span>
                   </CollapsibleTrigger>
-                  <CollapsibleContent>
+                  <CollapsibleContent open={open}>
                     <SidebarMenuSub>
-                      <Collapsible open={openItems.includes("kyc")} onOpenChange={() => toggleItem("kyc")}>
-                        <SidebarMenuSubItem>
-                          <CollapsibleTrigger asChild>
-                            <SidebarMenuSubButton>
-                              <Shield className="w-4 h-4" />
-                              <span>KYC Documents</span>
-                              <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-                            </SidebarMenuSubButton>
-                          </CollapsibleTrigger>
-                          <CollapsibleContent>
-                            <SidebarMenuSub className="ml-4">
-                              <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/ocr/kyc/passport">
+                      <Collapsible defaultOpen={openItems.includes("kyc")}>
+                        {({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
+                          <SidebarMenuSubItem>
+                            <CollapsibleTrigger open={open} setOpen={setOpen}>
+                              <SidebarMenuSubButton>
+                                <Shield className="w-4 h-4" />
+                                <span>KYC Documents</span>
+                                <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+                              </SidebarMenuSubButton>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent open={open}>
+                              <SidebarMenuSub className="ml-4">
+                                <SidebarMenuSubItem>
+                                  <SidebarMenuSubButton href="/dashboard/ocr/kyc/passport">
                                     <span>Passport</span>
-                                  </Link>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                              <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/ocr/kyc/drivers-license">
-                                    <span>Driver's License</span>
-                                  </Link>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                              <SidebarMenuSubItem>
-                                <SidebarMenuSubButton asChild>
-                                  <Link href="/dashboard/ocr/kyc/national-id">
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                  <SidebarMenuSubButton href="/dashboard/ocr/kyc/drivers-license">
+                                    <span>Driver&apos;s License</span>
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                                <SidebarMenuSubItem>
+                                  <SidebarMenuSubButton href="/dashboard/ocr/kyc/national-id">
                                     <span>National ID</span>
-                                  </Link>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            </SidebarMenuSub>
-                          </CollapsibleContent>
-                        </SidebarMenuSubItem>
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                              </SidebarMenuSub>
+                            </CollapsibleContent>
+                          </SidebarMenuSubItem>
+                        )}
                       </Collapsible>
-
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/ocr/general">
-                            <FileText className="w-4 h-4" />
-                            <span>General OCR</span>
-                          </Link>
+                        <SidebarMenuSubButton href="/dashboard/ocr/general">
+                          <FileText className="w-4 h-4" />
+                          <span>General OCR</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                     </SidebarMenuSub>
                   </CollapsibleContent>
                 </SidebarMenuItem>
-              </Collapsible>
+              )}</Collapsible>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -319,42 +284,38 @@ export function AppSidebar() {
           <SidebarGroupLabel>COMMUNICATION</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <Collapsible open={openItems.includes("notifications")} onOpenChange={() => toggleItem("notifications")}>
+              <Collapsible defaultOpen={openItems.includes("notifications")}>
+                {({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                 <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
+                  <CollapsibleTrigger open={open} setOpen={setOpen}>
+                    <span className="flex items-center w-full px-2 py-1 cursor-pointer select-none">
                       <Bell className="w-4 h-4" />
-                      <span>Notifications</span>
+                      <span className="ml-2">Notifications</span>
                       <span className="ml-auto bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">3</span>
                       <ChevronDown className="ml-2 h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-                    </SidebarMenuButton>
+                    </span>
                   </CollapsibleTrigger>
-                  <CollapsibleContent>
+                  <CollapsibleContent open={open}>
                     <SidebarMenuSub>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/notifications/email">
-                            <span>Email</span>
-                          </Link>
+                        <SidebarMenuSubButton href="/dashboard/notifications/email">
+                          <span>Email</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/notifications/sms">
-                            <span>SMS</span>
-                          </Link>
+                        <SidebarMenuSubButton href="/dashboard/notifications/sms">
+                          <span>SMS</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/notifications/push">
-                            <span>Push Notifications</span>
-                          </Link>
+                        <SidebarMenuSubButton href="/dashboard/notifications/push">
+                          <span>Push Notifications</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                     </SidebarMenuSub>
                   </CollapsibleContent>
                 </SidebarMenuItem>
+              )}
               </Collapsible>
             </SidebarMenu>
           </SidebarGroupContent>
@@ -365,36 +326,34 @@ export function AppSidebar() {
           <SidebarGroupLabel>DATA & STORAGE</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <Collapsible open={openItems.includes("database")} onOpenChange={() => toggleItem("database")}>
+              <Collapsible defaultOpen={openItems.includes("database")}>
+                {({ open, setOpen }: { open: boolean; setOpen: React.Dispatch<React.SetStateAction<boolean>> }) => (
                 <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
+                  <CollapsibleTrigger open={open} setOpen={setOpen}>
+                    <span className="flex items-center w-full px-2 py-1 cursor-pointer select-none">
                       <Database className="w-4 h-4" />
-                      <span>Database</span>
+                      <span className="ml-2">Database</span>
                       <span className="ml-auto bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded">2</span>
                       <ChevronDown className="ml-2 h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
-                    </SidebarMenuButton>
+                    </span>
                   </CollapsibleTrigger>
-                  <CollapsibleContent>
+                  <CollapsibleContent open={open}>
                     <SidebarMenuSub>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/database/users">
-                            <Users className="w-4 h-4" />
-                            <span>User Management</span>
-                          </Link>
+                        <SidebarMenuSubButton href="/dashboard/database/users">
+                          <Users className="w-4 h-4" />
+                          <span>User Management</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                       <SidebarMenuSubItem>
-                        <SidebarMenuSubButton asChild>
-                          <Link href="/dashboard/database/analytics">
-                            <span>Analytics</span>
-                          </Link>
+                        <SidebarMenuSubButton href="/dashboard/database/analytics">
+                          <span>Analytics</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                     </SidebarMenuSub>
                   </CollapsibleContent>
                 </SidebarMenuItem>
+              )}
               </Collapsible>
             </SidebarMenu>
           </SidebarGroupContent>

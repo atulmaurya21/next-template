@@ -1,11 +1,9 @@
 'use client'
 
 import Link from "next/link";
-import { FaFile, FaCamera, FaLock, FaClock, FaUser, FaArrowLeft, FaArrowRight } from "react-icons/fa6";
-import { metadata } from './metadata';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Button from '@qcVkyc/components/ui/newButton';
+import { FaCamera, FaLock, FaClock, FaUser, FaArrowRight } from "react-icons/fa6";
+
+import Button from '@qcVkyc/components/ui/NewButton';
 
 export default function ProposalVerification() {
   return (
@@ -102,7 +100,7 @@ export default function ProposalVerification() {
             size="md"
             className="flex items-center justify-center gap-2"
           >
-            <span>Let's Start</span>
+            <span>Let&apos;s Start</span>
             <FaArrowRight className="w-4 h-4" />
           </Button>
         </Link>

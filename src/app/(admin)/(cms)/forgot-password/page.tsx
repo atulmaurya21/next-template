@@ -3,10 +3,10 @@
 import type React from "react"
 
 import { useState } from "react"
-import { Button } from "@qcVkyc/components/ui/button"
-import { Input } from "@qcVkyc/components/ui/input"
-import { Label } from "@qcVkyc/components/ui/label"
-import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/card"
+import Button from "@qcVkyc/components/ui/Button"
+import { Input } from "@qcVkyc/components/ui/Input"
+import { Label } from "@qcVkyc/components/ui/Label"
+import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/Card"
 import Link from "next/link"
 import { ArrowLeft, CheckCircle } from "lucide-react"
 import Image from "next/image"
@@ -40,7 +40,7 @@ export default function ForgotPasswordPage() {
           <CardContent className="text-center py-8">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Check Your Email</h1>
-            <p className="text-gray-600 mb-6">We've sent a password reset link to {email}</p>
+            <p className="text-gray-600 mb-6">We&apos;ve sent a password reset link to {email}</p>
             <Link href="/login">
               <Button className="w-full bg-blue-600 hover:bg-blue-700">Back to Login</Button>
             </Link>
