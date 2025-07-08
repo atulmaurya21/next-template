@@ -41,8 +41,5 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 # Switch to non-root user
 USER nextjs
 
-# Expose the port the app runs on
-EXPOSE 3000
-
-# Set the command to run the application
-CMD ["node", "server.js"]
+# Set the command to run the application with host binding and dynamic port
+CMD ["sh", "-c", "node server.js -H 0.0.0.0 -p ${PORT:-3000}"]
