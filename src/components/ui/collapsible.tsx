@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 
 export default function Collapsible({
   children,
   defaultOpen = false,
-  className = "",
+  className = '',
 }: {
   children: (props: {
     open: boolean;
@@ -16,7 +16,12 @@ export default function Collapsible({
   return <div className={className}>{children({ open, setOpen })}</div>;
 }
 
-export function CollapsibleTrigger({ children, open, setOpen, className = "" }: {
+export function CollapsibleTrigger({
+  children,
+  open,
+  setOpen,
+  className = '',
+}: {
   children: React.ReactNode;
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -34,7 +39,11 @@ export function CollapsibleTrigger({ children, open, setOpen, className = "" }: 
   );
 }
 
-export function CollapsibleContent({ children, open, className = "" }: {
+export function CollapsibleContent({
+  children,
+  open,
+  className = '',
+}: {
   children: React.ReactNode;
   open: boolean;
   className?: string;

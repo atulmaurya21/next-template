@@ -1,8 +1,8 @@
-'use client'
+'use client';
 
-import Link from "next/link";
-import { useRef} from "react";
-import Button from '@qcVkyc/components/ui/NewButton';
+import Link from 'next/link';
+import { useRef } from 'react';
+import Button from '@qcVkyc/components/ui/button';
 
 export default function OtpVerification() {
   const inputRefs = [
@@ -17,7 +17,7 @@ export default function OtpVerification() {
     if (!currentInput) return;
 
     const value = currentInput.value;
-    
+
     // Move to next input if current input is filled
     if (value && index < inputRefs.length - 1) {
       const nextInput = inputRefs[index + 1].current;
@@ -50,7 +50,8 @@ export default function OtpVerification() {
               <p className="text-sm font-medium text-[#2F4CDD]">Almost there!</p>
               <h2 className="text-xl font-bold text-[#3E4954] mb-2">Enter OTP</h2>
               <p className="text-sm text-[#6B7280]">
-                A 4 digit verification code is sent to your mobile number 63*** ***19 and email ankit**********@*****.com
+                A 4 digit verification code is sent to your mobile number 63*** ***19 and email
+                ankit**********@*****.com
               </p>
             </div>
 
@@ -88,43 +89,46 @@ export default function OtpVerification() {
             <div className="mt-6 text-center text-sm text-[#6B7280] space-y-2">
               <p className="inline-flex items-center gap-2">
                 <span>Didn&apos;t receive the OTP?</span>
-                <span className="text-[#2F4CDD] cursor-pointer underline hover:text-[#2F4CDD]/90">Resend</span>
+                <span className="text-[#2F4CDD] cursor-pointer underline hover:text-[#2F4CDD]/90">
+                  Resend
+                </span>
               </p>
               <p className="inline-flex items-center gap-2">
                 <span className="text-[#2F4CDD]">📞</span>
-                <span className="text-[#2F4CDD] font-medium cursor-pointer hover:text-[#2F4CDD]/90">Get OTP on call</span>
+                <span className="text-[#2F4CDD] font-medium cursor-pointer hover:text-[#2F4CDD]/90">
+                  Get OTP on call
+                </span>
               </p>
             </div>
 
             {/* Checkboxes */}
             <div className="mt-6 space-y-4 text-sm text-[#6B7280]">
-              <label className="flex items-start gap-2">
-                <input type="checkbox" className="mt-1 accent-[#2F4CDD]" />
-                <span className="flex flex-col">
-                  <span>I&apos;m aware that suitability information has been collected from me and in person recommendation on purchase of life insurance product has been made.</span>
-                  <a href="#" className="text-[#2F4CDD] text-sm hover:text-[#2F4CDD]/90">Read more</a>
+              {/* First Checkbox */}
+              <label className="flex items-center gap-3">
+                <input type="checkbox" className="accent-[#2F4CDD] shrink-0 mt-0.5" />
+                <span className="leading-normal">
+                  I&apos;m aware that suitability information has been collected from me and in-person
+                  recommendation on purchase of life insurance product has been made.{' '}
+                  <a href="#" className="text-[#2F4CDD] underline hover:text-[#2F4CDD]/90">
+                    Read more
+                  </a>
                 </span>
               </label>
 
-              <label className="flex items-center gap-2">
-                <input type="checkbox" className="accent-[#2F4CDD]" />
-                <span className="flex flex-col">
-                  <span>I/We agree to receive regular promotional updates / alerts from Axis Max Life Insurance from time to time</span>
+              {/* Second Checkbox */}
+              <label className="flex items-center gap-3">
+                <input type="checkbox" className="accent-[#2F4CDD] shrink-0 mt-0.5" />
+                <span className="leading-normal">
+                  I/We agree to receive regular promotional updates / alerts from Axis Max Life
+                  Insurance from time to time.
                 </span>
               </label>
             </div>
 
             {/* Submit Button */}
             <div className="mt-8 text-center">
-              <Link 
-                href="/success" 
-                className="inline-block"
-              >
-                <Button
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                >
+              <Link href="/success" className="inline-block">
+                <Button variant="primary" size="lg" className="w-full">
                   Submit
                 </Button>
               </Link>

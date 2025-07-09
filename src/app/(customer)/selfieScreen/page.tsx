@@ -5,7 +5,7 @@ import Webcam from 'react-webcam';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { FaCheck, FaTimes, FaArrowRight } from 'react-icons/fa';
-import Button from '@qcVkyc/components/ui/NewButton';
+import Button from '@qcVkyc/components/ui/button';
 
 export default function SelfieCapturePage() {
   const webcamRef = useRef<Webcam>(null);
@@ -32,34 +32,48 @@ export default function SelfieCapturePage() {
 
   const confirm = () => {
     localStorage.setItem('capturedSelfie', imageSrc || '');
-    router.push('/otp-verification');
+    router.push('/liveliness');
   };
 
   useEffect(() => {
     const interval = setInterval(() => {
       const video = webcamRef.current?.video;
-      if (!video) return;
+      // Check if video exists and has valid dimensions
+      if (!video || video.videoWidth === 0 || video.videoHeight === 0) return;
 
       const canvas = document.createElement('canvas');
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
+
+      // Ensure dimensions are valid
+      if (canvas.width === 0 || canvas.height === 0) return;
+
       const context = canvas.getContext('2d');
       if (context) {
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const imageData = context.getImageData(
-          canvas.width / 3,
-          canvas.height / 3,
-          canvas.width / 3,
-          canvas.height / 3
-        );
+        try {
+          context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        const avgBrightness =
-          imageData.data.reduce((sum, value, index) => {
-            if ((index + 1) % 4 === 0) return sum; // skip alpha
-            return sum + value;
-          }, 0) / (imageData.data.length / 4 * 3);
+          // Ensure we're not trying to get image data outside the canvas bounds
+          const x = Math.max(0, Math.floor(canvas.width / 3));
+          const y = Math.max(0, Math.floor(canvas.height / 3));
+          const width = Math.min(canvas.width - x, Math.floor(canvas.width / 3));
+          const height = Math.min(canvas.height - y, Math.floor(canvas.height / 3));
 
-        setBorderColor(avgBrightness > 80 ? 'green' : 'red');
+          if (width <= 0 || height <= 0) return;
+
+          const imageData = context.getImageData(x, y, width, height);
+
+          const avgBrightness =
+            imageData.data.reduce((sum, value, index) => {
+              if ((index + 1) % 4 === 0) return sum; // skip alpha
+              return sum + value;
+            }, 0) /
+            ((imageData.data.length / 4) * 3);
+
+          setBorderColor(avgBrightness > 80 ? 'green' : 'red');
+        } catch (error) {
+          console.error('Error processing video frame:', error);
+        }
       }
     }, 1000);
 
@@ -72,7 +86,11 @@ export default function SelfieCapturePage() {
       <p className="text-sm text-gray-600 mb-6">Center your face and tap the check icon</p>
 
       {/* Selfie Circle */}
-      <div className={`w-44 h-44 rounded-full border-[4px] overflow-hidden shadow-lg mb-6 ${borderColor === 'green' ? 'border-green-500' : 'border-red-500'}`}>
+      <div
+        className={`w-44 h-44 rounded-full border-[4px] overflow-hidden shadow-lg mb-6 ${
+          borderColor === 'green' ? 'border-green-500' : 'border-red-500'
+        }`}
+      >
         {!imageSrc ? (
           <Webcam
             ref={webcamRef}

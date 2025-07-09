@@ -1,39 +1,42 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState } from "react"
-import Button from "@qcVkyc/components/ui/Button"
-
-import { Label } from "@qcVkyc/components/ui/Label"
-import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/Card"
-import Link from "next/link"
-import { ArrowLeft, CheckCircle } from "lucide-react"
-import Image from "next/image"
-import Input from "@qcVkyc/components/ui/Input"
+import { useState } from 'react';
+import Button from '@qcVkyc/components/ui/button';
+import { Label } from '@qcVkyc/components/ui/label';
+import { Card, CardContent, CardHeader } from '@qcVkyc/components/ui/card';
+import Link from 'next/link';
+import { ArrowLeft, CheckCircle } from 'lucide-react';
+import Image from 'next/image';
+import Input from '@qcVkyc/components/ui/input';
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [email, setEmail] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-
-    
+    e.preventDefault();
+    setIsLoading(true);
     setTimeout(() => {
-      setIsLoading(false)
-      setIsSubmitted(true)
-    }, 1000)
-  }
+      setIsLoading(false);
+      setIsSubmitted(true);
+    }, 1000);
+  };
 
   if (isSubmitted) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
         <div className="absolute top-6 left-6">
           <Link href="/" className="flex items-center">
-            <Image src="/assets/icons/logo-blue.png" alt="Qualtech Logo" width={120} height={32} className="h-8 w-auto" />
+            <Image
+              src="/assets/icons/logo-blue.png"
+              alt="Qualtech Logo"
+              width={120}
+              height={32}
+              className="h-8 w-auto"
+            />
           </Link>
         </div>
 
@@ -48,14 +51,20 @@ export default function ForgotPasswordPage() {
           </CardContent>
         </Card>
       </div>
-    )
+    );
   }
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="absolute top-6 left-6">
         <Link href="/" className="flex items-center">
-          <Image src="/assets/icons/logo-blue.png" alt="Qualtech Logo" width={120} height={32} className="h-8 w-auto" />
+          <Image
+            src="/assets/icons/logo-blue.png"
+            alt="Qualtech Logo"
+            width={120}
+            height={32}
+            className="h-8 w-auto"
+          />
         </Link>
       </div>
 
@@ -78,12 +87,19 @@ export default function ForgotPasswordPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isLoading}>
-              {isLoading ? "Sending..." : "Send Reset Link"}
+            <Button
+              type="submit"
+              className="w-full bg-blue-600 hover:bg-blue-700"
+              disabled={isLoading}
+            >
+              {isLoading ? 'Sending...' : 'Send Reset Link'}
             </Button>
 
             <div className="text-center">
-              <Link href="/login" className="inline-flex items-center text-sm text-blue-600 hover:text-blue-800">
+              <Link
+                href="/login"
+                className="inline-flex items-center text-sm text-blue-600 hover:text-blue-800"
+              >
                 <ArrowLeft className="w-4 h-4 mr-1" />
                 Back to Login
               </Link>
@@ -92,5 +108,5 @@ export default function ForgotPasswordPage() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

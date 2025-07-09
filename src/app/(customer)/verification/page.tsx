@@ -1,9 +1,9 @@
 'use client';
-import Link from "next/link";
+import Link from 'next/link';
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import WaitingScreen from '@qcVkyc/components/layout/WaitingScreen';
-import Button from '@qcVkyc/components/ui/NewButton';
+import Button from '@qcVkyc/components/ui/button';
 
 export default function Home() {
   const router = useRouter();
@@ -54,20 +54,18 @@ export default function Home() {
         </p>
 
         <div className="grid grid-cols-3 gap-4 mt-4 w-full">
-          {[
-            "English", "हिंदी", "বাঙালি", "मराठী", "ਪੰਜਾਬੀ", "తెలుగు"
-          ].map((lang, i) => (
-            <button
+          {['English', 'हिंदी', 'বাঙালি', 'मराठী', 'ਪੰਜਾਬੀ', 'తెలుగు'].map((lang, i) => (
+            <Button
               key={i}
               onClick={() => handleLanguageSelect(lang)}
-              className={`py-2 px-4 rounded-md border text-sm font-medium ${
+              className={`py-2 px-4 rounded-md border text-sm font-medium transition-colors ${
                 lang === selectedLanguage
-                  ? "bg-[#F3F5FF] text-[#2F4CDD] border-[#2F4CDD]"
-                  : "bg-white text-[#3E4954] border-[#D6D6D6]"
+                  ? 'bg-foreground text-white border-foreground hover:bg-[#3E4954]'
+                  : 'bg-dark text-foreground border-[#D6D6D6] hover:bg-[#F3F5FF]'
               }`}
             >
               {lang}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -76,15 +74,8 @@ export default function Home() {
         </p>
 
         <div className="mt-8 flex justify-center">
-          <Link 
-            href="/proposal-verification" 
-            className="w-full max-w-md"
-          >
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={handleNext}
-            >
+          <Link href="/proposal-verification" className="w-full max-w-md">
+            <Button variant="primary" size="lg" onClick={handleNext}>
               Next
             </Button>
           </Link>

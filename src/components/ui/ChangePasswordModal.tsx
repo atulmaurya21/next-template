@@ -1,6 +1,6 @@
-import React from "react";
-import { Dialog } from "@qcVkyc/components/ui/Dialog";
-import ChangePassword from "../layout/ChangePassword";
+import React from 'react';
+import { Dialog } from '@qcVkyc/components/ui/Dialog';
+import ChangePassword from '../layout/ChangePassword';
 
 interface ChangePasswordModalProps {
   open: boolean;

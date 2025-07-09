@@ -1,12 +1,16 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef } from 'react';
 
 // Simple utility for merging class names
 function cn(...classes: string[]) {
-  return classes.filter(Boolean).join(" ");
+  return classes.filter(Boolean).join(' ');
 }
 
 // Tailwind-only Tooltip implementation
-export function Tooltip({ children, content, className = "" }: {
+export function Tooltip({
+  children,
+  content,
+  className = '',
+}: {
   children: React.ReactNode;
   content: React.ReactNode;
   className?: string;
@@ -28,8 +32,8 @@ export function Tooltip({ children, content, className = "" }: {
       {visible && (
         <span
           className={cn(
-            "absolute z-50 left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-md shadow-lg whitespace-nowrap",
-            className
+            'absolute z-50 left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-md shadow-lg whitespace-nowrap',
+            className,
           )}
           role="tooltip"
         >

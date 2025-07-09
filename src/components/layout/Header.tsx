@@ -4,14 +4,11 @@ import Link from 'next/link';
 
 import Image from 'next/image';
 
-
-
 interface HeaderProps {
   title?: string;
 }
 
 const Header = ({ title }: HeaderProps) => {
-
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,7 +22,9 @@ const Header = ({ title }: HeaderProps) => {
                 height={40}
                 className="object-contain"
               />
-              <span className="text-[var(--color-heading)] text-base font-semibold tracking-tight">{title}</span>
+              <span className="text-[var(--color-heading)] text-base font-semibold tracking-tight">
+                {title}
+              </span>
             </Link>
           </div>
         </div>
