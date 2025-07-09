@@ -12,11 +12,11 @@ interface WaitingScreenProps {
   message?: string;
 }
 
-export default function WaitingScreen({ 
-  redirectPath = '/otp-verification', 
+export default function WaitingScreen({
+  redirectPath = '/otp-verification',
   redirectDelay = 3000,
   title = 'Loading...',
-  message = 'Please wait while we prepare your verification session'
+  message = 'Please wait while we prepare your verification session',
 }: WaitingScreenProps) {
   const router = useRouter();
   const searchParams = useSearchParams();

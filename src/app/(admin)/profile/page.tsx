@@ -1,19 +1,18 @@
-"use client";
-import { useState } from "react";
-import Button from "@qcVkyc/components/ui/NewButton";
-import Image from "next/image";
-
+'use client';
+import { useState } from 'react';
+import Button from '@qcVkyc/components/ui/button';
+import Image from 'next/image';
 
 export default function ProfileSettingsPage() {
   // Mock user data (replace with actual API or context)
   const [profile, setProfile] = useState({
-    firstName: "admin",
-    lastName: "admin",
-    username: "admin",
-    email: "admin@gmail.com",
-    phone: "8493939393",
+    firstName: 'admin',
+    lastName: 'admin',
+    username: 'admin',
+    email: 'admin@gmail.com',
+    phone: '8493939393',
     verified: true,
-    photo: ""
+    photo: '',
   });
   const [editMode, setEditMode] = useState(false);
   const [editFields, setEditFields] = useState({
@@ -21,7 +20,7 @@ export default function ProfileSettingsPage() {
     lastName: profile.lastName,
     photo: profile.photo,
     photoFile: null as File | null,
-    photoPreview: profile.photo || ""
+    photoPreview: profile.photo || '',
   });
 
   // Handle input changes
@@ -39,7 +38,7 @@ export default function ProfileSettingsPage() {
         setEditFields((prev) => ({
           ...prev,
           photoFile: file,
-          photoPreview: event.target?.result as string
+          photoPreview: event.target?.result as string,
         }));
       };
       reader.readAsDataURL(file);
@@ -52,7 +51,7 @@ export default function ProfileSettingsPage() {
       ...prev,
       firstName: editFields.firstName,
       lastName: editFields.lastName,
-      photo: editFields.photoPreview
+      photo: editFields.photoPreview,
     }));
     setEditMode(false);
   };
@@ -64,7 +63,7 @@ export default function ProfileSettingsPage() {
       lastName: profile.lastName,
       photo: profile.photo,
       photoFile: null,
-      photoPreview: profile.photo || ""
+      photoPreview: profile.photo || '',
     });
     setEditMode(false);
   };
@@ -72,34 +71,55 @@ export default function ProfileSettingsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex flex-col items-center py-8 px-2">
       <h1 className="text-4xl font-bold text-center mb-2">Profile Settings</h1>
-      <p className="text-center text-gray-600 mb-8">Manage your personal information and preferences</p>
+      <p className="text-center text-gray-600 mb-8">
+        Manage your personal information and preferences
+      </p>
       <div className="flex flex-col md:flex-row gap-8 w-full max-w-4xl">
         {/* Profile Photo */}
         <div className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center w-full md:w-1/3">
           <div className="w-32 h-32 rounded-full bg-gray-100 flex items-center justify-center mb-4 border-4 border-white shadow relative overflow-hidden">
             {editMode ? (
               editFields.photoPreview ? (
-                <Image src={editFields.photoPreview} alt="Profile" width={128} height={128} className="rounded-full w-full h-full object-cover" />
+                <Image
+                  src={editFields.photoPreview}
+                  alt="Profile"
+                  width={128}
+                  height={128}
+                  className="rounded-full w-full h-full object-cover"
+                />
               ) : (
                 <span className="text-4xl text-gray-300">👤</span>
               )
             ) : profile.photo ? (
-              <Image src={profile.photo} alt="Profile" width={128} height={128} className="rounded-full w-full h-full object-cover" />
+              <Image
+                src={profile.photo}
+                alt="Profile"
+                width={128}
+                height={128}
+                className="rounded-full w-full h-full object-cover"
+              />
             ) : (
               <span className="text-4xl text-gray-300">👤</span>
             )}
             {editMode && (
               <label className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs text-center py-1 cursor-pointer">
                 Change Photo
-                <input type="file" accept="image/*" className="hidden" onChange={handlePhotoChange} />
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handlePhotoChange}
+                />
               </label>
             )}
           </div>
           {profile.verified && (
-            <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold mb-2">✔ Verified</span>
+            <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold mb-2">
+              ✔ Verified
+            </span>
           )}
         </div>
-        
+
         {/* Profile Info */}
         <div className="bg-white rounded-xl shadow-md p-6 flex-1">
           <h2 className="text-xl font-semibold mb-4">Personal Information</h2>
@@ -116,7 +136,11 @@ export default function ProfileSettingsPage() {
                   autoFocus
                 />
               ) : (
-                <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.firstName} disabled />
+                <input
+                  className="w-full border rounded px-3 py-2 bg-gray-50"
+                  value={profile.firstName}
+                  disabled
+                />
               )}
             </div>
             <div>
@@ -129,7 +153,11 @@ export default function ProfileSettingsPage() {
                   onChange={handleChange}
                 />
               ) : (
-                <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.lastName} disabled />
+                <input
+                  className="w-full border rounded px-3 py-2 bg-gray-50"
+                  value={profile.lastName}
+                  disabled
+                />
               )}
             </div>
           </div>
@@ -139,16 +167,32 @@ export default function ProfileSettingsPage() {
               <div>
                 <label className="block text-xs font-semibold text-gray-500 mb-1">Username</label>
                 <div className="flex items-center gap-2">
-                  <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.username} disabled />
+                  <input
+                    className="w-full border rounded px-3 py-2 bg-gray-50"
+                    value={profile.username}
+                    disabled
+                  />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-500 mb-1">Mobile Number</label>
-                <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.phone} disabled />
+                <label className="block text-xs font-semibold text-gray-500 mb-1">
+                  Mobile Number
+                </label>
+                <input
+                  className="w-full border rounded px-3 py-2 bg-gray-50"
+                  value={profile.phone}
+                  disabled
+                />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-xs font-semibold text-gray-500 mb-1">Email Address</label>
-                <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.email} disabled />
+                <label className="block text-xs font-semibold text-gray-500 mb-1">
+                  Email Address
+                </label>
+                <input
+                  className="w-full border rounded px-3 py-2 bg-gray-50"
+                  value={profile.email}
+                  disabled
+                />
               </div>
             </div>
           </div>
@@ -167,13 +211,12 @@ export default function ProfileSettingsPage() {
                 variant="outline"
                 className="flex items-center gap-2"
                 onClick={() => {
-                  
                   setEditFields({
                     firstName: profile.firstName,
                     lastName: profile.lastName,
                     photo: profile.photo,
                     photoFile: null,
-                    photoPreview: profile.photo || ""
+                    photoPreview: profile.photo || '',
                   });
                   setEditMode(true);
                 }}
@@ -187,4 +230,3 @@ export default function ProfileSettingsPage() {
     </div>
   );
 }
-

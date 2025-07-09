@@ -8,7 +8,10 @@ interface LoaderProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const Loader = forwardRef(
-  ({ size = 'md', color = '#2F4CDD', className, ...props }: LoaderProps, ref: ForwardedRef<HTMLDivElement>) => {
+  (
+    { size = 'md', color = '#2F4CDD', className, ...props }: LoaderProps,
+    ref: ForwardedRef<HTMLDivElement>,
+  ) => {
     const sizes = {
       sm: 'h-6 w-6',
       md: 'h-8 w-8',
@@ -16,24 +19,14 @@ const Loader = forwardRef(
     };
 
     return (
-      <div
-        ref={ref}
-        className={`relative ${sizes[size]} ${className}`}
-        {...props}
-      >
+      <div ref={ref} className={`relative ${sizes[size]} ${className}`} {...props}>
         <svg
           className="animate-spin absolute inset-0"
           viewBox="0 0 24 24"
           fill="none"
           stroke={color}
         >
-          <circle
-            className="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            strokeWidth="4"
-          />
+          <circle className="opacity-25" cx="12" cy="12" r="10" strokeWidth="4" />
           <path
             className="opacity-75"
             fill="currentColor"
@@ -42,7 +35,7 @@ const Loader = forwardRef(
         </svg>
       </div>
     );
-  }
+  },
 );
 
 Loader.displayName = 'Loader';

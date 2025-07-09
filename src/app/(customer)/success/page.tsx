@@ -1,6 +1,5 @@
 // app/success/page.tsx
 
-
 export default function SuccessPage() {
   return (
     <div className="min-h-screen bg-white flex flex-col items-center justify-start pt-10 px-4">

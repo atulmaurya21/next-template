@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
     output: 'standalone',
     outputFileTracingRoot: '/app',
   }),
+  
+  // Disable Next.js development mode indicator
+  devIndicators: {
+    buildActivity: false,
+    buildActivityPosition: 'bottom-right',
+  },
   // Configure the server to use the PORT environment variable
   serverRuntimeConfig: {
     // Will only be available on the server side

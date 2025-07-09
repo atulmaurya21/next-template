@@ -1,53 +1,79 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+'use client';
 
-import { cn } from "@qcVkyc/lib/utils"
+import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import clsx from 'clsx'; // optional, helpful for cleaner classes
+import Loader from '@qcVkyc/components/shared/Loader';
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
-        outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost:
-          "",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-        icon: "size-9",
-      },
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'outline' | 'round';
+  size?: 'sm' | 'md' | 'lg';
+  isLoading?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+}
+
+const variants = {
+  primary: 'bg-[#2F4CDD] text-white hover:bg-blue-700 focus:ring-blue-500',
+  secondary: 'bg-white text-[#2F4CDD] border border-[#2F4CDD] hover:bg-[#F3F5FF]',
+  outline: 'border border-[#2F4CDD] text-[#2F4CDD] hover:bg-[#F3F5FF]',
+  round: 'bg-[#2F4CDD] text-white hover:bg-blue-700 focus:ring-blue-500',
+};
+
+const sizes = {
+  sm: 'px-3 py-2 text-sm',
+  md: 'px-4 py-2 text-base',
+  lg: 'px-6 py-3 text-base',
+};
+
+const NewButton = forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      variant = 'primary',
+      size = 'md',
+      isLoading = false,
+      leftIcon,
+      rightIcon,
+      className = '',
+      children,
+      disabled,
+      type = 'button',
+      ...props
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-)
-
-const Button = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean }>(
-  ({ className, variant, size, ...props }, ref) => {
-    const Comp = "button";
-    return (
-      <Comp
-        data-slot="button"
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
+    ref,
+  ) => {
+    const buttonClasses = clsx(
+      variants[variant],
+      sizes[size],
+      variant === 'round' ? 'rounded-full' : 'rounded-lg',
+      'font-medium transition-colors duration-200',
+      'focus:outline-none focus:ring-2 focus:ring-offset-2',
+      'disabled:opacity-50 disabled:cursor-not-allowed',
+      'flex items-center justify-center gap-2',
+      className,
     );
-  }
-);
-Button.displayName = "Button";
 
-export default Button;
-export { buttonVariants };
+    return (
+      <button
+        ref={ref}
+        className={buttonClasses}
+        disabled={disabled || isLoading}
+        aria-busy={isLoading}
+        data-variant={variant}
+        type={type}
+        {...props}
+      >
+        {leftIcon && !isLoading && leftIcon}
+        {isLoading ? (
+          <Loader size="sm" color={variant === 'primary' ? 'white' : '#2F4CDD'} />
+        ) : (
+          children
+        )}
+        {rightIcon && !isLoading && rightIcon}
+      </button>
+    );
+  },
+);
+
+NewButton.displayName = 'NewButton';
+
+export default NewButton;

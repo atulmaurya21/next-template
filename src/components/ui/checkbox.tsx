@@ -1,7 +1,7 @@
-import * as React from "react"
-import { CheckIcon } from "lucide-react"
+import * as React from 'react';
+import { CheckIcon } from 'lucide-react';
 
-import { cn } from "@qcVkyc/lib/utils"
+import { cn } from '@qcVkyc/lib/utils';
 
 function Checkbox({
   className,
@@ -9,16 +9,16 @@ function Checkbox({
   onChange,
   ...props
 }: React.InputHTMLAttributes<HTMLInputElement> & {
-  checked?: boolean
-  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
+  checked?: boolean;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }) {
   return (
     <span
       data-slot="checkbox"
       className={cn(
-        "inline-flex items-center justify-center peer size-5 shrink-0 rounded border border-input bg-background shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-primary text-primary-foreground" : "",
-        className
+        'inline-flex items-center justify-center peer size-5 shrink-0 rounded border border-input bg-background shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+        checked ? 'bg-primary text-primary-foreground' : '',
+        className,
       )}
     >
       <input
@@ -34,7 +34,7 @@ function Checkbox({
         </span>
       )}
     </span>
-  )
+  );
 }
 
-export { Checkbox }
+export { Checkbox };

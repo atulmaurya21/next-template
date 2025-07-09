@@ -1,6 +1,5 @@
 'use client';
 
-
 export default function LinkExpiredPage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-50 to-white px-4 py-12">
@@ -14,7 +13,11 @@ export default function LinkExpiredPage() {
             strokeWidth={2}
             viewBox="0 0 24 24"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01m-6.938 4h13.856c1.054 0 1.938-.816 1.993-1.87L21 18V6c0-1.054-.816-1.938-1.87-1.993L18 4H6c-1.054 0-1.938.816-1.993 1.87L4 6v12c0 1.054.816 1.938 1.87 1.993L6 20z" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 8v4m0 4h.01m-6.938 4h13.856c1.054 0 1.938-.816 1.993-1.87L21 18V6c0-1.054-.816-1.938-1.87-1.993L18 4H6c-1.054 0-1.938.816-1.993 1.87L4 6v12c0 1.054.816 1.938 1.87 1.993L6 20z"
+            />
           </svg>
         </div>
 
@@ -23,9 +26,7 @@ export default function LinkExpiredPage() {
         <p className="text-sm text-[#3E4954]">
           This verification link has expired or is no longer valid.
         </p>
-
       </div>
     </div>
   );
 }
-

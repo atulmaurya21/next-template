@@ -25,7 +25,7 @@ export function Dialog({ open, onClose, children, className = '' }: DialogProps)
     >
       <div
         className={`bg-white rounded-xl shadow-2xl p-6 w-full max-w-md mx-auto ${className} animate-dropdown-fade pointer-events-auto`}
-        onClick={e => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
       >
         {children}
       </div>
@@ -33,14 +33,32 @@ export function Dialog({ open, onClose, children, className = '' }: DialogProps)
   );
 }
 
-export function DialogTitle({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function DialogTitle({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <h2 className={`text-lg font-semibold mb-4 ${className}`}>{children}</h2>;
 }
 
-export function DialogContent({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function DialogContent({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <div className={`flex flex-col gap-4 ${className}`}>{children}</div>;
 }
 
-export function DialogActions({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+export function DialogActions({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <div className={`flex flex-row gap-2 mt-6 justify-end ${className}`}>{children}</div>;
 }

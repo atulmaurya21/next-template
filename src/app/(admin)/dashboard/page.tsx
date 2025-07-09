@@ -1,37 +1,35 @@
-"use client"
+'use client';
 
-import { SidebarTrigger } from "@qcVkyc/components/ui/Sidebar"
-import { Card, CardContent, CardHeader, CardTitle } from "@qcVkyc/components/ui/Card"
+import { SidebarTrigger } from '@qcVkyc/components/ui/sidebar';
+import { Card, CardContent, CardHeader, CardTitle } from '@qcVkyc/components/ui/card';
 
-
-import Button from "@qcVkyc/components/ui/Button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@qcVkyc/components/ui/DropdownMenu"
-import { User, Lock, LogOut } from "lucide-react"
-import { useEffect, useState } from "react"
-import ChangePasswordModal from "@qcVkyc/components/ui/ChangePasswordModal";
-import Badge from "@qcVkyc/components/ui/Badge"
-import Avatar, {AvatarFallback} from "@qcVkyc/components/ui/Avatar"
+import Button from '@qcVkyc/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@qcVkyc/components/ui/DropdownMenu';
+import { User, Lock, LogOut } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import ChangePasswordModal from '@qcVkyc/components/ui/ChangePasswordModal';
+import Avatar, { AvatarFallback } from '@qcVkyc/components/ui/avatar';
+import Badge from '@qcVkyc/components/ui/badge';
 
 export default function DashboardPage() {
-
-
-
-
-  const [userName, setUserName] = useState("")
-  const [userEmail, setUserEmail] = useState("")
+  const [userName, setUserName] = useState('');
+  const [userEmail, setUserEmail] = useState('');
 
   useEffect(() => {
-    
-    const name = localStorage.getItem("userName") || "user"
-    const email = localStorage.getItem("userEmail") || "user@example.com"
-    setUserName(name)
-    setUserEmail(email)
-  }, [])
+    const name = localStorage.getItem('userName') || 'user';
+    const email = localStorage.getItem('userEmail') || 'user@example.com';
+    setUserName(name);
+    setUserEmail(email);
+  }, []);
 
   const getInitials = (email: string) => {
-    
-    return email.charAt(0).toUpperCase()
-  }
+    return email.charAt(0).toUpperCase();
+  };
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showChangePassword, setShowChangePassword] = useState(false);
@@ -46,38 +44,50 @@ export default function DashboardPage() {
         <div className="flex items-center space-x-2">
           <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
             <DropdownMenuTrigger asChild>
-  <Button variant="ghost" className="relative h-8 w-8 rounded-full select-none">
-    <Avatar className="h-8 w-8">
-      <AvatarFallback className="bg-blue-600 text-white">{getInitials(userEmail)}</AvatarFallback>
-    </Avatar>
-  </Button>
-</DropdownMenuTrigger>
+              <Button variant="outline" className="relative h-8 w-8 rounded-full select-none">
+                <Avatar className="h-8 w-8">
+                  <AvatarFallback className="bg-blue-600 text-white">
+                    {getInitials(userEmail)}
+                  </AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end">
-              <DropdownMenuItem onClick={() => {
-  setDropdownOpen(false);
-  window.location.href = "/profile";
-}}>
-  <User className="mr-2 h-4 w-4" />
-  <span>Profile</span>
-</DropdownMenuItem>
-              <DropdownMenuItem onClick={() => { setShowChangePassword(true); setDropdownOpen(false); }}>
+              <DropdownMenuItem
+                onClick={() => {
+                  setDropdownOpen(false);
+                  window.location.href = '/profile';
+                }}
+              >
+                <User className="mr-2 h-4 w-4" />
+                <span>Profile</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  setShowChangePassword(true);
+                  setDropdownOpen(false);
+                }}
+              >
                 <Lock className="mr-2 h-4 w-4" />
                 <span>Change Password</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => {
                   setDropdownOpen(false);
-                  localStorage.removeItem("isAuthenticated")
-                  localStorage.removeItem("userEmail")
-                  localStorage.removeItem("userName")
-                  window.location.href = "/login"
+                  localStorage.removeItem('isAuthenticated');
+                  localStorage.removeItem('userEmail');
+                  localStorage.removeItem('userName');
+                  window.location.href = '/login';
                 }}
               >
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Logout</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
-            <ChangePasswordModal open={showChangePassword} onClose={() => setShowChangePassword(false)} />
+            <ChangePasswordModal
+              open={showChangePassword}
+              onClose={() => setShowChangePassword(false)}
+            />
           </DropdownMenu>
         </div>
       </div>
@@ -90,71 +100,69 @@ export default function DashboardPage() {
         <div className="space-y-4">
           <div>
             <h1 className="text-2xl font-bold">Welcome back, {userName}!</h1>
-            <p className="text-muted-foreground">Here&apos;s what&apos;s happening with your projects today.</p>
+            <p className="text-muted-foreground">
+              Here&apos;s what&apos;s happening with your projects today.
+            </p>
           </div>
 
           {/* Cards */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">TOTAL USERS</CardTitle>
-                <Badge variant="secondary" className="text-green-600 bg-green-100">
-                  
-                </Badge>
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  TOTAL USERS
+                </CardTitle>
+                <Badge variant="secondary" className="text-green-600 bg-green-100"></Badge>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold"></div>
                 <div className="flex items-center text-xs text-green-600">
                   {/* <TrendingUp className="mr-1 h-3 w-3" /> */}
-                  
                 </div>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">ACTIVE SESSIONS</CardTitle>
-                <Badge variant="secondary" className="text-green-600 bg-green-100">
-                  
-                </Badge>
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  ACTIVE SESSIONS
+                </CardTitle>
+                <Badge variant="secondary" className="text-green-600 bg-green-100"></Badge>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold"></div>
                 <div className="flex items-center text-xs text-green-600">
                   {/* <TrendingUp className="mr-1 h-3 w-3" /> */}
-                 
                 </div>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">STORAGE USED</CardTitle>
-                <Badge variant="secondary" className="text-red-600 bg-red-100">
-                  
-                </Badge>
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  STORAGE USED
+                </CardTitle>
+                <Badge variant="secondary" className="text-red-600 bg-red-100"></Badge>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold"></div>
                 <div className="flex items-center text-xs text-red-600">
                   {/* <TrendingDown className="mr-1 h-3 w-3" /> */}
-                 
                 </div>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">TOTAL REVENUE</CardTitle>
-                <Badge variant="secondary" className="text-green-600 bg-green-100">
-                  
-                </Badge>
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  TOTAL REVENUE
+                </CardTitle>
+                <Badge variant="secondary" className="text-green-600 bg-green-100"></Badge>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold"></div>
                 <div className="flex items-center text-xs text-green-600">
                   {/* <TrendingUp className="mr-1 h-3 w-3" /> */}
-                  
                 </div>
               </CardContent>
             </Card>
@@ -182,9 +190,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-
-
     </div>
-  )
+  );
 }
-
