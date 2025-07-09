@@ -13,8 +13,8 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@qcVkyc/components/ui/sidebar"
-import Collapsible, { CollapsibleContent, CollapsibleTrigger } from "@qcVkyc/components/ui/collapsible"
+} from "@qcVkyc/components/ui/Sidebar"
+import Collapsible, { CollapsibleContent, CollapsibleTrigger } from "@qcVkyc/components/ui/Collapsible"
 import {
   LayoutDashboard,
   Cloud,
