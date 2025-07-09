@@ -3,11 +3,11 @@
 import type React from "react"
 
 import { useState } from "react"
-import Button from "@qcVkyc/components/ui/button"
-import { Input } from "@qcVkyc/components/ui/input"
-import { Label } from "@qcVkyc/components/ui/label"
-import { Checkbox } from "@qcVkyc/components/ui/checkbox"
-import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/card"
+import Button from "@qcVkyc/components/ui/NewButton"
+import { Input } from "@qcVkyc/components/ui/Input"
+import { Label } from "@qcVkyc/components/ui/Label"
+import { Checkbox } from "@qcVkyc/components/ui/Checkbox"
+import { Card, CardContent, CardHeader } from "@qcVkyc/components/ui/Card"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Eye, EyeOff } from "lucide-react"
@@ -92,7 +92,7 @@ export default function LoginPage() {
                 />
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
                   className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                   onClick={() => setShowPassword(!showPassword)}

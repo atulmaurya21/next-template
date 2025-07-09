@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FaCamera, FaLock, FaClock, FaUser, FaArrowRight } from "react-icons/fa6";
 
-import Button from '@qcVkyc/components/ui/newButton';
+import Button from '@qcVkyc/components/ui/NewButton';
 
 export default function ProposalVerification() {
   return (

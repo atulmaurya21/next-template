@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
-import Button from "@qcVkyc/components/ui/button";
+import Button from "@qcVkyc/components/ui/NewButton";
 import Image from "next/image";
+
 
 export default function ProfileSettingsPage() {
   // Mock user data (replace with actual API or context)
-  const [profile] = useState({
+  const [profile, setProfile] = useState({
     firstName: "admin",
     lastName: "admin",
     username: "admin",
@@ -14,6 +15,59 @@ export default function ProfileSettingsPage() {
     verified: true,
     photo: ""
   });
+  const [editMode, setEditMode] = useState(false);
+  const [editFields, setEditFields] = useState({
+    firstName: profile.firstName,
+    lastName: profile.lastName,
+    photo: profile.photo,
+    photoFile: null as File | null,
+    photoPreview: profile.photo || ""
+  });
+
+  // Handle input changes
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setEditFields((prev) => ({ ...prev, [name]: value }));
+  };
+
+  // Handle profile photo upload
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setEditFields((prev) => ({
+          ...prev,
+          photoFile: file,
+          photoPreview: event.target?.result as string
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Save changes
+  const handleSave = () => {
+    setProfile((prev) => ({
+      ...prev,
+      firstName: editFields.firstName,
+      lastName: editFields.lastName,
+      photo: editFields.photoPreview
+    }));
+    setEditMode(false);
+  };
+
+  // Cancel edits
+  const handleCancel = () => {
+    setEditFields({
+      firstName: profile.firstName,
+      lastName: profile.lastName,
+      photo: profile.photo,
+      photoFile: null,
+      photoPreview: profile.photo || ""
+    });
+    setEditMode(false);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex flex-col items-center py-8 px-2">
@@ -22,18 +76,30 @@ export default function ProfileSettingsPage() {
       <div className="flex flex-col md:flex-row gap-8 w-full max-w-4xl">
         {/* Profile Photo */}
         <div className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center w-full md:w-1/3">
-          <div className="w-32 h-32 rounded-full bg-gray-100 flex items-center justify-center mb-4 border-4 border-white shadow relative">
-            {/* Replace with actual profile image if available */}
-            {profile.photo ? (
+          <div className="w-32 h-32 rounded-full bg-gray-100 flex items-center justify-center mb-4 border-4 border-white shadow relative overflow-hidden">
+            {editMode ? (
+              editFields.photoPreview ? (
+                <Image src={editFields.photoPreview} alt="Profile" width={128} height={128} className="rounded-full w-full h-full object-cover" />
+              ) : (
+                <span className="text-4xl text-gray-300">👤</span>
+              )
+            ) : profile.photo ? (
               <Image src={profile.photo} alt="Profile" width={128} height={128} className="rounded-full w-full h-full object-cover" />
             ) : (
               <span className="text-4xl text-gray-300">👤</span>
+            )}
+            {editMode && (
+              <label className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs text-center py-1 cursor-pointer">
+                Change Photo
+                <input type="file" accept="image/*" className="hidden" onChange={handlePhotoChange} />
+              </label>
             )}
           </div>
           {profile.verified && (
             <span className="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold mb-2">✔ Verified</span>
           )}
         </div>
+        
         {/* Profile Info */}
         <div className="bg-white rounded-xl shadow-md p-6 flex-1">
           <h2 className="text-xl font-semibold mb-4">Personal Information</h2>
@@ -41,11 +107,30 @@ export default function ProfileSettingsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div>
               <label className="block text-sm font-medium mb-1">First Name</label>
-              <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.firstName} disabled />
+              {editMode ? (
+                <input
+                  className="w-full border rounded px-3 py-2 bg-white"
+                  name="firstName"
+                  value={editFields.firstName}
+                  onChange={handleChange}
+                  autoFocus
+                />
+              ) : (
+                <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.firstName} disabled />
+              )}
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Last Name</label>
-              <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.lastName} disabled />
+              {editMode ? (
+                <input
+                  className="w-full border rounded px-3 py-2 bg-white"
+                  name="lastName"
+                  value={editFields.lastName}
+                  onChange={handleChange}
+                />
+              ) : (
+                <input className="w-full border rounded px-3 py-2 bg-gray-50" value={profile.lastName} disabled />
+              )}
             </div>
           </div>
           <div className="border-t pt-4 mb-4">
@@ -67,13 +152,39 @@ export default function ProfileSettingsPage() {
               </div>
             </div>
           </div>
-          <div className="flex justify-end">
-            <Button variant="outline" className="flex items-center gap-2">
-              Edit Profile
-            </Button>
+          <div className="flex justify-end gap-2">
+            {editMode ? (
+              <>
+                <Button variant="outline" onClick={handleCancel}>
+                  Cancel
+                </Button>
+                <Button variant="primary" onClick={handleSave}>
+                  Save
+                </Button>
+              </>
+            ) : (
+              <Button
+                variant="outline"
+                className="flex items-center gap-2"
+                onClick={() => {
+                  
+                  setEditFields({
+                    firstName: profile.firstName,
+                    lastName: profile.lastName,
+                    photo: profile.photo,
+                    photoFile: null,
+                    photoPreview: profile.photo || ""
+                  });
+                  setEditMode(true);
+                }}
+              >
+                Edit Profile
+              </Button>
+            )}
           </div>
         </div>
       </div>
     </div>
   );
 }
+
