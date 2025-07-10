@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import Button from '@qcVkyc/components/ui/button';
+import Button from '@qcVkyc/components/ui/Button';
 import Image from 'next/image';
 
 export default function ProfileSettingsPage() {

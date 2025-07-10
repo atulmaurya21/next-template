@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import WaitingScreen from '@qcVkyc/components/layout/WaitingScreen';
-import Button from '@qcVkyc/components/ui/button';
+import Button from '@qcVkyc/components/ui/Button';
 
 export default function Home() {
   const router = useRouter();

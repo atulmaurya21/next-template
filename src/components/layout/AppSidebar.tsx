@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import Collapsible, {
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@qcVkyc/components/ui/collapsible';
+} from '@qcVkyc/components/ui/Collapsible';
 import {
   LayoutDashboard,
   Cloud,
@@ -33,7 +33,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from '../ui/sidebar';
+} from '../ui/Sidebar';
 
 export default function AppSidebar() {
   const [openItems] = useState<string[]>(['aws', 'ocr']);

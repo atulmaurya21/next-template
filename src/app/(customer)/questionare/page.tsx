@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 import { FaArrowRight } from 'react-icons/fa';
-import Button from '@qcVkyc/components/ui/button';
+import Button from '@qcVkyc/components/ui/Button';
 
 const questions = [
   'I have agreed to pay Single premium of ₹50000* for _____ .',
