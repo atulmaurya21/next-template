@@ -3,15 +3,16 @@
 import type React from 'react';
 
 import { useState } from 'react';
-import Button from '@qcVkyc/components/ui/button';
-import { Input } from '@qcVkyc/components/ui/input';
-import { Label } from '@qcVkyc/components/ui/label';
-import { Checkbox } from '@qcVkyc/components/ui/checkbox';
-import { Card, CardContent, CardHeader } from '@qcVkyc/components/ui/card';
+import Button from '@qcVkyc/components/ui/Button';
+import { Input } from '@qcVkyc/components/ui/Input';
+import { Label } from '@qcVkyc/components/ui/Label';
+import { Checkbox } from '@qcVkyc/components/ui/Checkbox';
+
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import Image from 'next/image';
+import Card, { CardContent, CardHeader } from '@qcVkyc/components/ui/Card';
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');

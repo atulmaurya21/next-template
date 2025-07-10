@@ -4,8 +4,8 @@ import { PanelLeftIcon } from 'lucide-react';
 
 import { useIsMobile } from '@qcVkyc/hooks/use-mobile';
 import { cn } from '@qcVkyc/lib/utils';
-import Button from '@qcVkyc/components/ui/button';
-import { Input } from '@qcVkyc/components/ui/input';
+import Button from '@qcVkyc/components/ui/Button';
+import { Input } from '@qcVkyc/components/ui/Input';
 
 // import {
 //   Sheet,
@@ -604,10 +604,10 @@ function SidebarMenuSubItem({ className, ...props }: React.ComponentProps<'li'>)
 }
 
 import Link from 'next/link';
-import { Skeleton } from './skeleton';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './sheet';
-import { Tooltip } from './tooltip';
-import Separator from './separator';
+import { Skeleton } from './Skeleton';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './Sheet';
+import { Tooltip } from './Tooltip';
+import Separator from './Separator';
 
 function SidebarMenuSubButton({
   size = 'md',

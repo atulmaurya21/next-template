@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Webcam from 'react-webcam';
 import { Toaster } from 'react-hot-toast';
-import Button from '@qcVkyc/components/ui/button';
+import Button from '@qcVkyc/components/ui/Button';
 
 type VerificationStep = {
   id: number;

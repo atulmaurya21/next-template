@@ -4,7 +4,7 @@ import type React from 'react';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import AppSidebar from '@qcVkyc/components/layout/AppSidebar';
-import { SidebarProvider } from '@qcVkyc/components/ui/sidebar';
+import { SidebarProvider } from '@qcVkyc/components/ui/Sidebar';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();

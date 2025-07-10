@@ -11,9 +11,9 @@ import {
   Smartphone,
 } from 'lucide-react';
 import Image from 'next/image';
-import Card, { CardContent } from '@qcVkyc/components/ui/card';
-import Button from '@qcVkyc/components/ui/button';
-import Input from '@qcVkyc/components/ui/input';
+import Card, { CardContent } from '@qcVkyc/components/ui/Card';
+import Button from '@qcVkyc/components/ui/Button';
+import Input from '@qcVkyc/components/ui/Input';
 
 export default function HomePage() {
   return (
