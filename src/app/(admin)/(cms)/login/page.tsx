@@ -3,16 +3,16 @@
 import type React from 'react';
 
 import { useState } from 'react';
-import Button from '@qcVkyc/components/ui/Button';
-import { Input } from '@qcVkyc/components/ui/Input';
-import { Label } from '@qcVkyc/components/ui/Label';
-import { Checkbox } from '@qcVkyc/components/ui/Checkbox';
+import Button from '@qcVkyc/components/ui/Buttons';
+import { Input } from '@qcVkyc/components/ui/TextField';
+import { Label } from '@qcVkyc/components/ui/LabelComponent';
+import { Checkbox } from '@qcVkyc/components/ui/TickBox';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import Image from 'next/image';
-import Card, { CardContent, CardHeader } from '@qcVkyc/components/ui/Card';
+import Card, { CardContent, CardHeader } from '@qcVkyc/components/ui/Cards';
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
@@ -100,12 +100,12 @@ export default function LoginPage() {
                 />
                 <Button
                   type="button"
-                  variant="outline"
                   size="sm"
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                  noFocusOutline
+                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent bg-transparent "
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <Eye className="h-4 w-4 text-gray-500" /> : <EyeOff className="h-4 w-4 text-gray-500" />}
                 </Button>
               </div>
             </div>

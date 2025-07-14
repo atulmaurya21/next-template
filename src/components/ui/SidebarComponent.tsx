@@ -4,8 +4,8 @@ import { PanelLeftIcon } from 'lucide-react';
 
 import { useIsMobile } from '@qcVkyc/hooks/use-mobile';
 import { cn } from '@qcVkyc/lib/utils';
-import Button from '@qcVkyc/components/ui/Button';
-import { Input } from '@qcVkyc/components/ui/Input';
+import Button from '@qcVkyc/components/ui/Buttons';
+import { Input } from '@qcVkyc/components/ui/TextField';
 
 // import {
 //   Sheet,
@@ -604,10 +604,11 @@ function SidebarMenuSubItem({ className, ...props }: React.ComponentProps<'li'>)
 }
 
 import Link from 'next/link';
-import { Skeleton } from './Skeleton';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './Sheet';
-import { Tooltip } from './Tooltip';
-import Separator from './Separator';
+import { Skeleton } from './SkeletonComponent';
+import { Tooltip } from './TooltipComponent';
+import Separator from './SeparatorComponent';
+import { Sheet,SheetContent, SheetDescription, SheetHeader, SheetTitle } from './SheetComponent';
+
 
 function SidebarMenuSubButton({
   size = 'md',
@@ -639,7 +640,15 @@ function SidebarMenuSubButton({
         data-size={size}
         data-active={isActive}
         {...props}
-      />
+      >
+        {props.children ? (
+          props.children
+        ) : (
+          <span className="sr-only" aria-label={props['aria-label'] || 'Sidebar link'}>
+            {props['aria-label'] || 'Sidebar link'}
+          </span>
+        )}
+      </Link>
     );
   }
 
@@ -651,7 +660,15 @@ function SidebarMenuSubButton({
       data-active={isActive}
       className={classNames}
       {...props}
-    />
+    >
+      {props.children ? (
+        props.children
+      ) : (
+        <span className="sr-only" aria-label={props['aria-label'] || 'Sidebar link'}>
+          {props['aria-label'] || 'Sidebar link'}
+        </span>
+      )}
+    </a>
   );
 }
 

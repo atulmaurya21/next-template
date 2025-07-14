@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
-import Button from '@qcVkyc/components/ui/Button';
+import Button from '@qcVkyc/components/ui/Buttons';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function ProfileSettingsPage() {
   // Mock user data (replace with actual API or context)
@@ -70,6 +71,18 @@ export default function ProfileSettingsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white flex flex-col items-center py-8 px-2">
+      {/* Qualtech Logo */}
+      <div className="absolute top-6 left-6">
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/assets/icons/logo-blue.png"
+            alt="Qualtech Logo"
+            width={120}
+            height={32}
+            className="h-8 w-auto"
+          />
+        </Link>
+      </div>
       <h1 className="text-4xl font-bold text-center mb-2">Profile Settings</h1>
       <p className="text-center text-gray-600 mb-8">
         Manage your personal information and preferences

@@ -11,9 +11,9 @@ import {
   Smartphone,
 } from 'lucide-react';
 import Image from 'next/image';
-import Card, { CardContent } from '@qcVkyc/components/ui/Card';
-import Button from '@qcVkyc/components/ui/Button';
-import Input from '@qcVkyc/components/ui/Input';
+import Card, { CardContent } from '@qcVkyc/components/ui/Cards';
+import Button from '@qcVkyc/components/ui/Buttons';
+import Input from '@qcVkyc/components/ui/TextField';
 
 export default function HomePage() {
   return (
@@ -46,11 +46,10 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-                Accelerate Your <span className="text-blue-600">AI-Powered</span> Development
+                Accelerate Your <span className="text-blue-600"> Identity Verification</span> with Live Video
               </h1>
               <p className="text-xl text-gray-600 mb-8">
-                Build enterprise-grade applications faster with our production-ready AI starter kit.
-                Get started in minutes with built-in security, database, and cloud integration.
+              Integrate our plug‑and‑play Video KYC starter kit in just minutes and begin onboarding users securely, compliantly, and at scale. Empower your platform with nextlevel digital trust
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
@@ -243,7 +242,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-lg font-semibold mb-4">ABOUT QUALTECH</h3>
               <p className="text-gray-400 mb-4">
-                A robust Spring Boot application with modern features and security built for
+                A robust Next JS application with modern features and security built for
                 enterprise applications.
               </p>
             </div>
