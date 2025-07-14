@@ -1,9 +1,9 @@
 'use client';
 
 
-import { Card, CardContent, CardHeader, CardTitle } from '@qcVkyc/components/ui/Card';
+import { Card, CardContent, CardHeader, CardTitle } from '@qcVkyc/components/ui/Cards';
 
-import Button from '@qcVkyc/components/ui/Button';
+import Button from '@qcVkyc/components/ui/Buttons';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,10 +12,10 @@ import {
 } from '@qcVkyc/components/ui/DropdownMenu';
 import { User, Lock, LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import ChangePasswordModal from '@qcVkyc/components/ui/ChangePasswordModal';
-import Avatar, { AvatarFallback } from '@qcVkyc/components/ui/Avatar';
-import Badge from '@qcVkyc/components/ui/Badge';
-import { SidebarTrigger } from '@qcVkyc/components/ui/Sidebar';
+import ChangePasswordModal from '@qcVkyc/components/ui/ChangePasswordDialog';
+import Avatar, { AvatarFallback } from '@qcVkyc/components/ui/AvatarIcon';
+import Badge from '@qcVkyc/components/ui/Badges';
+import { SidebarTrigger } from '@qcVkyc/components/ui/SidebarComponent';
 
 export default function DashboardPage() {
   const [userName, setUserName] = useState('');
@@ -45,7 +45,7 @@ export default function DashboardPage() {
         <div className="flex items-center space-x-2">
           <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="relative h-8 w-8 rounded-full select-none">
+              <Button  noFocusOutline className="relative h-8 w-8 rounded-full select-none bg-transparent hover:bg-transparent">
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="bg-blue-600 text-white">
                     {getInitials(userEmail)}

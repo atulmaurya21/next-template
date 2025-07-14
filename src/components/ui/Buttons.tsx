@@ -10,6 +10,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  /**
+   * If true, removes outline, border, and box-shadow on focus/active states.
+   * Use for icon buttons where you do not want a visible focus ring/border.
+   */
+  noFocusOutline?: boolean;
 }
 
 const variants = {
@@ -37,6 +42,7 @@ const NewButton = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       disabled,
       type = 'button',
+      noFocusOutline = false,
       ...props
     },
     ref,
@@ -49,6 +55,7 @@ const NewButton = forwardRef<HTMLButtonElement, ButtonProps>(
       'focus:outline-none focus:ring-2 focus:ring-offset-2',
       'disabled:opacity-50 disabled:cursor-not-allowed',
       'flex items-center justify-center gap-2',
+      noFocusOutline && 'no-focus-outline',
       className,
     );
 
@@ -62,6 +69,14 @@ const NewButton = forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         {...props}
       >
+        <style>{`
+          .no-focus-outline:focus, .no-focus-outline:active {
+            outline: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent;
+          }
+        `}</style>
         {leftIcon && !isLoading && leftIcon}
         {isLoading ? (
           <Loader size="sm" color={variant === 'primary' ? 'white' : '#2F4CDD'} />

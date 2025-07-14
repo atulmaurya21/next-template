@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Button from '@qcVkyc/components/ui/Button';
+import Button from '@qcVkyc/components/ui/Buttons';
 
 interface ChangePasswordProps {
   onClose: () => void;

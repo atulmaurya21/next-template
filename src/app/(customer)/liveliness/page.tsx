@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Webcam from 'react-webcam';
 import { Toaster } from 'react-hot-toast';
-import Button from '@qcVkyc/components/ui/Button';
+import Button from '@qcVkyc/components/ui/Buttons';
 
 type VerificationStep = {
   id: number;
@@ -126,7 +126,7 @@ const LivenessCheck: React.FC = () => {
 
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [currentStep, isProcessing, checkAction]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
