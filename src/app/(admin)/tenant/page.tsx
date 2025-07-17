@@ -4,24 +4,32 @@ import Badge from '@qcVkyc/components/ui/Badges';
 
 const tenants = [
   {
+    name: 'Admin',
+    code: 'admin',
+    validFrom: '2022-06-15',
+    validTo: '2023-06-14',
+    status: 'Active',
+  },
+  {
     name: 'User',
     code: 'user',
     validFrom: '2023-01-01',
     validTo: '2024-12-31',
     status: 'Active',
   },
+  
   {
-    name: 'Admin',
-    code: 'admin',
-    validFrom: '2022-06-15',
-    validTo: '2023-06-14',
-    status: 'Inactive',
+    name: 'Axis Max Life Insurance',
+    code: 'AMLI',
+    validFrom: '2024-03-01',
+    validTo: '2025-12-28',
+    status: 'Active',
   },
   {
-    name: 'Customer',
-    code: 'customer',
+    name: 'Aviva India',
+    code: 'AVI',
     validFrom: '2024-03-01',
-    validTo: '2025-02-28',
+    validTo: '2025-07-18',
     status: 'Active',
   },
 ];
