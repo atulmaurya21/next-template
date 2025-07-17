@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { FaCheck, FaTimes, FaArrowRight } from 'react-icons/fa';
 import Button from '@qcVkyc/components/ui/Buttons';
+import WaitingScreen from '@qcVkyc/components/layout/WaitingScreen';
 
 export default function SelfieCapturePage() {
   const webcamRef = useRef<Webcam>(null);

@@ -15,8 +15,14 @@ import ChangePasswordModal from '@qcVkyc/components/ui/ChangePasswordDialog';
 import Avatar, { AvatarFallback } from '@qcVkyc/components/ui/AvatarIcon';
 import Badge from '@qcVkyc/components/ui/Badges';
 import { SidebarTrigger, useSidebar } from '@qcVkyc/components/ui/SidebarComponent';
+// import { authService } from '@qcVkyc/services';
+import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { showSuccessToast } from '@qcVkyc/utils/toast';
+import { authService } from '@qcVkyc/services/admin';
 
 export default function DashboardPage() {
+  const router = useRouter();
   const { toggleSidebar } = useSidebar();
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
@@ -34,6 +40,26 @@ export default function DashboardPage() {
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showChangePassword, setShowChangePassword] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    try {
+      setIsLoggingOut(true);
+      setDropdownOpen(false);
+      
+      const result = await authService.logout();
+      if (!result.success) {
+        console.error('Logout failed:', result.message);
+      }
+      // Redirect to login in all cases (success or failure)
+      showSuccessToast(result.message)  
+      router.push('/login');
+    } catch (error) {
+      console.error('Error during logout:', error);
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -62,14 +88,15 @@ export default function DashboardPage() {
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end">
+            <DropdownMenuContent className="w-56 rounded-md border border-gray-200 bg-white p-1 shadow-lg" align="end">
               <DropdownMenuItem
                 onClick={() => {
                   setDropdownOpen(false);
                   window.location.href = '/profile';
                 }}
+                className="flex cursor-pointer items-center rounded-sm px-2 py-2 text-sm text-gray-700 outline-none hover:bg-gray-100 focus:bg-gray-100"
               >
-                <User className="mr-2 h-4 w-4" />
+                <User className="mr-3 h-4 w-4 text-gray-500" />
                 <span>Profile</span>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -77,21 +104,31 @@ export default function DashboardPage() {
                   setShowChangePassword(true);
                   setDropdownOpen(false);
                 }}
+                className="flex cursor-pointer items-center rounded-sm px-2 py-2 text-sm text-gray-700 outline-none hover:bg-gray-100 focus:bg-gray-100"
               >
-                <Lock className="mr-2 h-4 w-4" />
+                <Lock className="mr-3 h-4 w-4 text-gray-500" />
                 <span>Change Password</span>
               </DropdownMenuItem>
+              <div className="my-1 h-px bg-gray-100"></div>
               <DropdownMenuItem
-                onClick={() => {
-                  setDropdownOpen(false);
-                  localStorage.removeItem('isAuthenticated');
-                  localStorage.removeItem('userEmail');
-                  localStorage.removeItem('userName');
-                  window.location.href = '/login';
-                }}
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                className="flex cursor-pointer items-center rounded-sm px-2 py-2 text-sm text-red-600 outline-none hover:bg-red-50 focus:bg-red-50 disabled:opacity-50"
               >
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Logout</span>
+                {isLoggingOut ? (
+                  <>
+                    <svg className="mr-3 h-4 w-4 animate-spin text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>Logging out...</span>
+                  </>
+                ) : (
+                  <>
+                    <LogOut className="mr-3 h-4 w-4 text-red-500" />
+                    <span>Logout</span>
+                  </>
+                )}
               </DropdownMenuItem>
             </DropdownMenuContent>
             <ChangePasswordModal
