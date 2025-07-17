@@ -1,7 +1,7 @@
 'use client';
 
 import type React from 'react';
-
+import fs from 'fs';
 import { useState } from 'react';
 import Button from '@qcVkyc/components/ui/Buttons';
 import { Input } from '@qcVkyc/components/ui/TextField';

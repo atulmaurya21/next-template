@@ -4,11 +4,14 @@ import Button from '@qcVkyc/components/ui/Buttons';
 interface ChangePasswordProps {
   onClose: () => void;
 }
+import axios from 'axios';
+
+const apiUrl = process.env.NEXT_PUBLIC_KYC_INTEGRATION_URL + 'api/v1/user/change-password';
+
 
 const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -17,32 +20,47 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
     e.preventDefault();
     setError('');
     setSuccess('');
-    if (!currentPassword || !newPassword || !confirmPassword) {
+    if (!currentPassword || !newPassword) {
       setError('All fields are required.');
       return;
     }
-    if (newPassword !== confirmPassword) {
-      setError('New passwords do not match.');
-      return;
-    }
     setLoading(true);
-    // TODO: Call API to change password
-    setTimeout(() => {
+    try {
+      const token = localStorage.getItem('token');
+      const response = await axios.post(apiUrl,
+        {
+          currentPassword,
+          newPassword,
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': token ? `Bearer ${token}` : '',
+          },
+        }
+      );
+      if (response.status === 200) {
+        setSuccess('Password changed successfully.');
+        setCurrentPassword('');
+        setNewPassword('');
+        setTimeout(onClose, 1200);
+      } else {
+        setError(response.data?.message || 'Failed to change password.');
+      }
+    } catch (err) {
+      setError('Network error. Please try again.');
+    } finally {
       setLoading(false);
-      setSuccess('Password changed successfully.');
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmPassword('');
-      setTimeout(onClose, 1200);
-    }, 1000);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <h2 className="text-lg font-semibold mb-2">Change Password</h2>
       <div>
-        <label className="block text-sm font-medium mb-1">Current Password</label>
+        <label htmlFor="current-password" className="block text-sm font-medium mb-1">Current Password</label>
         <input
+          id="current-password"
           type="password"
           className="w-full border rounded px-3 py-2 focus:outline-none focus:ring"
           value={currentPassword}
@@ -51,8 +69,9 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
         />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">New Password</label>
+        <label htmlFor="new-password" className="block text-sm font-medium mb-1">New Password</label>
         <input
+          id="new-password"
           type="password"
           className="w-full border rounded px-3 py-2 focus:outline-none focus:ring"
           value={newPassword}
@@ -60,16 +79,7 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
           disabled={loading}
         />
       </div>
-      <div>
-        <label className="block text-sm font-medium mb-1">Confirm New Password</label>
-        <input
-          type="password"
-          className="w-full border rounded px-3 py-2 focus:outline-none focus:ring"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          disabled={loading}
-        />
-      </div>
+
       {error && <div className="text-red-600 text-sm">{error}</div>}
       {success && <div className="text-green-600 text-sm">{success}</div>}
       <div className="flex justify-end gap-2">
