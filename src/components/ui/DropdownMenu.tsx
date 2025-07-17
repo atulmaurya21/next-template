@@ -85,7 +85,6 @@ export function DropdownMenuTrigger({
       'aria-expanded': ctx.open,
       'aria-controls': 'dropdown-menu',
       onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-        console.log('Avatar button clicked!');
         const onClickProp = (child.props as Record<string, unknown>).onClick as
           | ((e: React.MouseEvent<HTMLButtonElement>) => void)
           | undefined;
