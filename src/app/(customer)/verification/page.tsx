@@ -22,7 +22,7 @@ export default function Home() {
   if (!showContent) {
     return (
       <Suspense fallback={<div>Loading...</div>}>
-        {/* <WaitingScreen /> */}
+        <WaitingScreen />
       </Suspense>
     );
   }
