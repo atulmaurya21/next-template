@@ -22,20 +22,19 @@ export function Dialog({ open, onClose, children, className = '' }: DialogProps)
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 pointer-events-none"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 pointer-events-auto"
+      onClick={onClose}
     >
       <div
-        role="button"
-        aria-label="Close dialog"
-        tabIndex={0}
         className={`bg-white rounded-xl shadow-2xl p-6 w-full max-w-md mx-auto ${className} animate-dropdown-fade pointer-events-auto`}
-        onClick={onClose}
+        onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             onClose();
           }
         }}
-        onMouseDown={(e) => e.stopPropagation()}
+        tabIndex={0}
+        aria-label="Dialog content"
       >
         {children}
       </div>

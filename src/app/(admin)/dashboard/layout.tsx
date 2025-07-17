@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import AppSidebar from '@qcVkyc/components/layout/AppSidebar';
 import { SidebarProvider } from '@qcVkyc/components/ui/SidebarComponent';
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const router = useRouter();
 
   useEffect(() => {

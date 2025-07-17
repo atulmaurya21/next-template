@@ -2,7 +2,6 @@
 
 
 import { Card, CardContent, CardHeader, CardTitle } from '@qcVkyc/components/ui/Cards';
-
 import Button from '@qcVkyc/components/ui/Buttons';
 import {
   DropdownMenu,
@@ -10,14 +9,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@qcVkyc/components/ui/DropdownMenu';
-import { User, Lock, LogOut } from 'lucide-react';
+import { User, Lock, LogOut, LayoutDashboard } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import ChangePasswordModal from '@qcVkyc/components/ui/ChangePasswordDialog';
 import Avatar, { AvatarFallback } from '@qcVkyc/components/ui/AvatarIcon';
 import Badge from '@qcVkyc/components/ui/Badges';
-import { SidebarTrigger } from '@qcVkyc/components/ui/SidebarComponent';
+import { SidebarTrigger, useSidebar } from '@qcVkyc/components/ui/SidebarComponent';
 
 export default function DashboardPage() {
+  const { toggleSidebar } = useSidebar();
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
 
@@ -38,9 +38,18 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <div className="flex items-center space-x-2">
-          <SidebarTrigger />
-          <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+        <div className="flex items-center space-x-0">
+          <button
+            type="button"
+            onClick={toggleSidebar}
+            aria-label="Toggle Sidebar"
+            className="p-1 rounded hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <LayoutDashboard className="w-7 h-7 text-blue-700" />
+          </button>
+          <h2 className="text-3xl font-bold tracking-tight flex items-center gap-0">
+            Dashboard
+          </h2>
         </div>
         <div className="flex items-center space-x-2">
           <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
