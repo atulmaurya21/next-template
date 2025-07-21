@@ -6,19 +6,23 @@ import CommonTable from '../../../components/layout/Table';
 import NewButton from '../../../components/ui/Buttons';
 import dayjs from 'dayjs';
 import { FaEdit, FaTrash } from 'react-icons/fa';
-
-const instructionTypeMap: Record<number, string> = {
+import type {
+  Instruction,
+  InstructionRow,
+  InstructionMap
+} from '../../../types/instruction.types';
+const instructionTypeMap: InstructionMap = {
   1: "Guideline's for Caller",
   2: 'Disclaimer for Customer',
   3: "Do's & Don'ts for Customer",
 };
 
-const statusMap: Record<number, string> = {
+const statusMap: InstructionMap = {
   0: 'Inactive',
   1: 'Active',
 };
 
-const initialInstructions = [
+const initialInstructions: Instruction[] = [
   {
     id: '1',
     instruction_type: 1,
@@ -39,7 +43,7 @@ const initialInstructions = [
 
 export default function InstructionPage() {
   const router = useRouter();
-  const [instructions, setInstructions] = useState(initialInstructions);
+  const [instructions, setInstructions] = useState<Instruction[]>(initialInstructions);
 
   const handleDelete = (id: string) => {
     if (confirm('Delete this instruction?')) {
@@ -56,7 +60,7 @@ export default function InstructionPage() {
     { label: '', accessor: 'actions' },
   ];
 
-  const tableData = instructions.map((item) => ({
+  const tableData: InstructionRow[] = instructions.map((item) => ({
     ...item,
     instruction_type: instructionTypeMap[item.instruction_type],
     created_at: dayjs(item.created_at).format('YYYY-MM-DD HH:mm'),
