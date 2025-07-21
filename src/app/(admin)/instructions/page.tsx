@@ -6,21 +6,18 @@ import CommonTable from '../../../components/layout/Table';
 import NewButton from '../../../components/ui/Buttons';
 import dayjs from 'dayjs';
 import { FaEdit, FaTrash } from 'react-icons/fa';
-import type {
-  Instruction,
-  InstructionRow,
-  InstructionMap
-} from '../../../types/instruction.types';
-const instructionTypeMap: InstructionMap = {
-  1: "Guideline's for Caller",
-  2: 'Disclaimer for Customer',
-  3: "Do's & Don'ts for Customer",
-};
+import type { Instruction, InstructionRow } from '../../../types/instruction.types';
 
-const statusMap: InstructionMap = {
-  0: 'Inactive',
-  1: 'Active',
-};
+const instructionTypeOptions = [
+  { id: 1, label: "Guideline's for Caller" },
+  { id: 2, label: 'Disclaimer for Customer' },
+  { id: 3, label: "Do's & Don'ts for Customer" },
+];
+
+const statusOptions = [
+  { id: 0, label: 'Inactive' },
+  { id: 1, label: 'Active' },
+];
 
 const initialInstructions: Instruction[] = [
   {
@@ -62,10 +59,10 @@ export default function InstructionPage() {
 
   const tableData: InstructionRow[] = instructions.map((item) => ({
     ...item,
-    instruction_type: instructionTypeMap[item.instruction_type],
+    instruction_type: instructionTypeOptions.find(opt => opt.id === item.instruction_type)?.label || '',
     created_at: dayjs(item.created_at).format('YYYY-MM-DD HH:mm'),
     updated_at: dayjs(item.updated_at).format('YYYY-MM-DD HH:mm'),
-    status: statusMap[item.status],
+    status: statusOptions.find(opt => opt.id === item.status)?.label || '',
     actions: (
       <div className="flex items-center gap-2 justify-end">
         <NewButton
