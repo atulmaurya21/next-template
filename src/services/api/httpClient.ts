@@ -1,20 +1,27 @@
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { api } from './config';
-import { IHttpClient, RequestConfig, ApiError, ApiResponse } from '@qcVkyc/types';
+import { IHttpClient, ApiError, ApiResponse } from '@qcVkyc/types';
+
+// Extend RequestConfig to allow skipAuthRedirect for special cases like password change
+export interface RequestConfig {
+  headers?: Record<string, string>;
+  skipAuthRedirect?: boolean;
+  [key: string]: any;
+}
 
 /**
  * HTTP Client for making API requests with standardized error handling
  */
 class HttpClient implements IHttpClient {
-  private authToken: string | null = null;
+  private accessToken: string | null = null;
 
   /**
    * Set the authentication token
    */
   setAuthToken(token: string | null): void {
-    this.authToken = token;
+    this.accessToken = token;
     if (token) {
-      localStorage.setItem('authToken', token);
+      localStorage.setItem('accessToken', token);
     } else {
       this.clearAuthToken();
     }
@@ -24,8 +31,8 @@ class HttpClient implements IHttpClient {
    * Clear the authentication token
    */
   clearAuthToken(): void {
-    this.authToken = null;
-    localStorage.removeItem('authToken');
+    this.accessToken = null;
+    localStorage.removeItem('accessToken');
   }
 
   /**
@@ -106,7 +113,7 @@ class HttpClient implements IHttpClient {
   private getRequestConfig(config: RequestConfig = {}): RequestConfig {
     const headers = {
       ...config.headers,
-      ...(this.authToken ? { Authorization: `Bearer ${this.authToken}` } : {}),
+      ...(this.accessToken ? { Authorization: `Bearer ${this.accessToken}` } : {}),
     };
 
     return {

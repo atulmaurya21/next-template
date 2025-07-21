@@ -2,6 +2,7 @@
 import Badge from "@qcVkyc/components/ui/Badges";
 import NewButton from "@qcVkyc/components/ui/Buttons";
 import { Checkbox } from "@qcVkyc/components/ui/TickBox";
+import { Edit2 } from 'lucide-react';
 
 
 const languages = [
@@ -33,44 +34,59 @@ const languages = [
 
 export default function Language() {
   return (
-    <div className="max-w-3xl mx-auto p-4 ">
-      <h1 className="text-5xl font-extrabold text-[#2F4CDD] text-center mb-4">Languages</h1>
-      <div className="flex items-center justify-end mb-4">
+    <div className="flex flex-col items-center min-h-[70vh] w-full bg-white pt-8">
+      <h1 className="text-3xl font-bold text-[#2f4cdd] mb-2">Languages</h1>
+      <div className="w-full flex justify-end max-w-4xl mb-6">
         <NewButton
-  variant="primary"
-  size="sm"
-  className="!rounded-lg !px-2 !py-2 !text-xs"
-  onClick={() => window.location.assign('/language/create')}
->
-  + Create New Language
-</NewButton>
+          variant="primary"
+          size="sm"
+          className="!rounded-lg !px-2 !py-2 !text-xs"
+          onClick={() => window.location.assign('/language/create')}
+        >
+          + Create New Language
+        </NewButton>
       </div>
-      <div className="bg-white rounded-xl shadow border">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">S.No</th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Unicode Name</th>
-              <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Short Code</th>
-              <th className="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase">Is Default</th>
-              <th className="px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase">Status</th>
+      <div className="w-full max-w-4xl bg-white rounded-xl shadow border border-[#e5eaf2]">
+        <table className="w-full text-left">
+          <thead>
+            <tr className="bg-[#f3f5ff] text-[#435179] text-sm">
+              <th className="py-3 px-4 font-medium">S.No</th>
+              <th className="py-3 px-4 font-medium">Name</th>
+              <th className="py-3 px-4 font-medium">Unicode Name</th>
+              <th className="py-3 px-4 font-medium">Short Code</th>
+              <th className="py-3 px-4 font-medium text-center">Is Default</th>
+              <th className="py-3 px-4 font-medium text-center">Status</th>
+              <th className="py-3 px-4 font-medium text-center">Action</th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-100">
+          <tbody>
             {languages.map((lang, idx) => (
-              <tr key={lang.id}>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">{idx + 1}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">{lang.name}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">{lang.unicodeName}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">{lang.shortCode}</td>
-                <td className="px-4 py-3 whitespace-nowrap text-center">
+              <tr
+                key={lang.id}
+                className={idx % 2 === 1 ? 'bg-[#f9fafd]' : 'bg-white'}
+              >
+                <td className="py-3 px-4 text-center align-middle">{idx + 1}</td>
+                <td className="py-3 px-4 align-middle">{lang.name}</td>
+                <td className="py-3 px-4 align-middle">{lang.unicodeName}</td>
+                <td className="py-3 px-4 align-middle">{lang.shortCode}</td>
+                <td className="py-3 px-4 text-center align-middle">
                   <Checkbox checked={lang.isDefault} readOnly />
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-center">
-                  <Badge variant="default" className="bg-[#2F4CDD] text-white px-4 py-1 rounded-full">
-                    {lang.status}
-                  </Badge>
+                <td className="py-3 px-4 text-center align-middle">
+                  {lang.status === 'Active' ? (
+                    <Badge className="bg-[#2f4cdd] text-white px-4 py-1 rounded-full text-xs">Active</Badge>
+                  ) : (
+                    <Badge className="bg-gray-200 text-gray-700 px-4 py-1 rounded-full text-xs">Inactive</Badge>
+                  )}
+                </td>
+                <td className="py-3 px-4 text-center align-middle">
+                  <button
+                    className="hover:bg-[#f3f5ff] p-2 rounded-full"
+                    title="Edit"
+                    onClick={() => window.location.assign(`/language/edit/${lang.id}`)}
+                  >
+                    <Edit2 className="w-4 h-4 text-[#2f4cdd]" />
+                  </button>
                 </td>
               </tr>
             ))}

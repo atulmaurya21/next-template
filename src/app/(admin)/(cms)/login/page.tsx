@@ -37,11 +37,14 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
+import { useEffect } from 'react';
+
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState('');
   const router = useRouter();
+  
 
   const {
     register,
@@ -57,6 +60,16 @@ export default function LoginPage() {
       rememberMe: false
     }
   });
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const message = sessionStorage.getItem('loginSuccessMessage');
+      if (message) {
+        showSuccessToast(message);
+        sessionStorage.removeItem('loginSuccessMessage');
+      }
+    }
+  }, []);
 
   const onSubmit: SubmitHandler<LoginFormValues> = async (data) => {
     setApiError('');

@@ -1,6 +1,7 @@
 "use client"
 import NewButton from '@qcVkyc/components/ui/Buttons';
 import Badge from '@qcVkyc/components/ui/Badges';
+import { Edit2 } from 'lucide-react';
 
 const tenants = [
   {
@@ -61,6 +62,7 @@ export default function Tenant() {
               <th className="py-3 px-4 font-medium">Valid From</th>
               <th className="py-3 px-4 font-medium">Valid To</th>
               <th className="py-3 px-4 font-medium">Status</th>
+              <th className="py-3 px-4 font-medium text-center">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -82,6 +84,15 @@ export default function Tenant() {
                   ) : (
                     <Badge className="bg-gray-200 text-gray-700 px-4 py-1 rounded-full text-xs">Inactive</Badge>
                   )}
+                </td>
+                <td className="py-3 px-4 text-center align-middle">
+                  <button
+                    className="hover:bg-[#f3f5ff] p-2 rounded-full"
+                    title="Edit"
+                    onClick={() => router.push(`/tenant/edit/${tenant.code}`)}
+                  >
+                    <Edit2 className="w-4 h-4 text-[#2f4cdd]" />
+                  </button>
                 </td>
               </tr>
             ))}

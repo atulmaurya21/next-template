@@ -1,54 +1,51 @@
 import React, { useState } from 'react';
 import Button from '@qcVkyc/components/ui/Buttons';
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 
 interface ChangePasswordProps {
   onClose: () => void;
 }
-import axios from 'axios';
-
-const apiUrl = process.env.NEXT_PUBLIC_KYC_INTEGRATION_URL + 'api/v1/user/change-password';
+import { ADMIN_ENDPOINTS } from '@qcVkyc/config/apiEndpoints';
+import { httpClient } from '../../services/api/httpClient';
+import { showSuccessToast } from '../../utils/toast';
 
 
 const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  // Success state removed; using toast for success message
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setSuccess('');
+    // setSuccess removed; using toast for success message
     if (!currentPassword || !newPassword) {
       setError('All fields are required.');
       return;
     }
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-      const response = await axios.post(apiUrl,
+      console.log('Submitting change password:', { currentPassword, newPassword });
+      await httpClient.post(
+        ADMIN_ENDPOINTS.CHANGE_PASSWORD,
         {
           currentPassword,
           newPassword,
         },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': token ? `Bearer ${token}` : '',
-          },
-        }
+        { skipAuthRedirect: true }
       );
-      if (response.status === 200) {
-        setSuccess('Password changed successfully.');
-        setCurrentPassword('');
-        setNewPassword('');
-        setTimeout(onClose, 1200);
-      } else {
-        setError(response.data?.message || 'Failed to change password.');
-      }
-    } catch (err) {
-      setError('Network error. Please try again.');
+      setCurrentPassword('');
+      setNewPassword('');
+      httpClient.clearAuthToken && httpClient.clearAuthToken();
+      sessionStorage.setItem('loginSuccessMessage', 'Password changed successfully. Please login again');
+      window.location.href = '/login';
+    } catch (err: any) {
+      console.error('Change password error:', err);
+      setError(err?.message || 'Failed to change password.');
     } finally {
       setLoading(false);
     }
@@ -59,29 +56,48 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
       <h2 className="text-lg font-semibold mb-2">Change Password</h2>
       <div>
         <label htmlFor="current-password" className="block text-sm font-medium mb-1">Current Password</label>
-        <input
-          id="current-password"
-          type="password"
-          className="w-full border rounded px-3 py-2 focus:outline-none focus:ring"
-          value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-          disabled={loading}
-        />
+        <div className="relative">
+          <input
+            id="current-password"
+            type={showCurrentPassword ? 'text' : 'password'}
+            className="w-full border rounded px-3 py-2 focus:outline-none focus:ring pr-10"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            disabled={loading}
+          />
+          <button
+            type="button"
+            tabIndex={-1}
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 focus:outline-none"
+            onClick={() => setShowCurrentPassword((v) => !v)}
+          >
+            {showCurrentPassword ? <FiEye /> : <FiEyeOff />}
+          </button>
+        </div>
       </div>
       <div>
         <label htmlFor="new-password" className="block text-sm font-medium mb-1">New Password</label>
-        <input
-          id="new-password"
-          type="password"
-          className="w-full border rounded px-3 py-2 focus:outline-none focus:ring"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          disabled={loading}
-        />
+        <div className="relative">
+          <input
+            id="new-password"
+            type={showNewPassword ? 'text' : 'password'}
+            className="w-full border rounded px-3 py-2 focus:outline-none focus:ring pr-10"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            disabled={loading}
+          />
+          <button
+            type="button"
+            tabIndex={-1}
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 focus:outline-none"
+            onClick={() => setShowNewPassword((v) => !v)}
+          >
+            {showNewPassword ? <FiEye /> : <FiEyeOff />}
+          </button>
+        </div>
       </div>
 
       {error && <div className="text-red-600 text-sm">{error}</div>}
-      {success && <div className="text-green-600 text-sm">{success}</div>}
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
           Cancel
