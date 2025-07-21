@@ -1,8 +1,10 @@
 'use client';
 
 import type React from 'react';
-
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import Button from '@qcVkyc/components/ui/Buttons';
 import { Label } from '@qcVkyc/components/ui/LabelComponent';
 import { Card, CardContent, CardHeader } from '@qcVkyc/components/ui/Cards';
@@ -11,14 +13,28 @@ import { ArrowLeft, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import Input from '@qcVkyc/components/ui/TextField';
 
+const forgotPasswordSchema = z.object({
+  email: z.string().email('Please enter a valid email address'),
+});
+
+type ForgotPasswordForm = z.infer<typeof forgotPasswordSchema>;
+
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedEmail, setSubmittedEmail] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ForgotPasswordForm>({
+    resolver: zodResolver(forgotPasswordSchema),
+  });
+
+  const onSubmit = (data: ForgotPasswordForm) => {
     setIsLoading(true);
+    setSubmittedEmail(data.email);
     setTimeout(() => {
       setIsLoading(false);
       setIsSubmitted(true);
@@ -44,7 +60,7 @@ export default function ForgotPasswordPage() {
           <CardContent className="text-center py-8">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Check Your Email</h1>
-            <p className="text-gray-600 mb-6">We&apos;ve sent a password reset link to {email}</p>
+            <p className="text-gray-600 mb-6">We&apos;ve sent a password reset link to {submittedEmail}</p>
             <Link href="/login">
               <Button className="w-full bg-blue-600 hover:bg-blue-700">Back to Login</Button>
             </Link>
@@ -74,17 +90,21 @@ export default function ForgotPasswordPage() {
           <p className="text-gray-600">Enter your email to reset your password</p>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="email">Email Address</Label>
               <Input
                 id="email"
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                required
+                autoComplete="email"
+                {...register('email')}
+                disabled={isLoading}
+                aria-invalid={!!errors.email}
               />
+              {errors.email && (
+                <p className="text-red-600 text-xs mt-1">{errors.email.message}</p>
+              )}
             </div>
 
             <Button
