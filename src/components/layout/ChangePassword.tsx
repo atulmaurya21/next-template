@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import Button from '@qcVkyc/components/ui/Buttons';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 
@@ -9,6 +12,12 @@ import { ADMIN_ENDPOINTS } from '@qcVkyc/config/apiEndpoints';
 import { httpClient } from '../../services/api/httpClient';
 import { showSuccessToast } from '../../utils/toast';
 
+const passwordSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required'),
+  newPassword: z.string().min(8, 'New password must be at least 8 characters'),
+});
+
+type PasswordForm = z.infer<typeof passwordSchema>;
 
 const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -19,8 +28,20 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
   const [error, setError] = useState('');
   // Success state removed; using toast for success message
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<PasswordForm>({
+    resolver: zodResolver(passwordSchema),
+    defaultValues: {
+      currentPassword: '',
+      newPassword: '',
+    },
+  });
+
+  const onSubmit = async (data: PasswordForm) => {
     setError('');
     // setSuccess removed; using toast for success message
     if (!currentPassword || !newPassword) {
@@ -33,8 +54,8 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
       await httpClient.post(
         ADMIN_ENDPOINTS.CHANGE_PASSWORD,
         {
-          currentPassword,
-          newPassword,
+          currentPassword: data.currentPassword,
+          newPassword: data.newPassword,
         },
         { skipAuthRedirect: true }
       );
@@ -52,7 +73,7 @@ const ChangePassword: React.FC<ChangePasswordProps> = ({ onClose }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <h2 className="text-lg font-semibold mb-2">Change Password</h2>
       <div>
         <label htmlFor="current-password" className="block text-sm font-medium mb-1">Current Password</label>
