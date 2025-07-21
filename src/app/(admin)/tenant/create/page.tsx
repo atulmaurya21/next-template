@@ -1,18 +1,41 @@
 "use client"
-import { useState } from 'react';
-import NewButton from '@qcVkyc/components/ui/Buttons';
-import Badge from '@qcVkyc/components/ui/Badges';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import AdminCreateForm from '@qcVkyc/components/layout/AdminCreateForm';
+import React from 'react';
 
+const tenantSchema = z.object({
+  name: z.string().min(1, 'Name is required').max(50, 'Max 50 characters'),
+  shortCode: z.string().min(1, 'Short Code is required').max(10, 'Max 10 characters'),
+  // logo: z.any().optional(), // File uploads require Controller, handled separately
+  description: z.string().max(500, 'Max 500 characters').optional(),
+  validFrom: z.string().optional(),
+  validTo: z.string().optional(),
+  status: z.string(),
+});
+
+type TenantForm = z.infer<typeof tenantSchema>;
 
 export default function CreateTenant() {
-  const [name, setName] = useState('');
-  const [shortCode, setShortCode] = useState('');
-  const [logo, setLogo] = useState<File | null>(null);
-  const [description, setDescription] = useState('');
-  const [validFrom, setValidFrom] = useState('');
-  const [validTo, setValidTo] = useState('');
-  const [status, setStatus] = useState('Active');
-  
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+    setValue,
+  } = useForm<TenantForm>({
+    resolver: zodResolver(tenantSchema),
+    defaultValues: {
+      name: '',
+      shortCode: '',
+      // logo: null,
+      description: '',
+      validFrom: '',
+      validTo: '',
+      status: 'Active',
+    },
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#f3f5ff] to-white flex flex-col items-center py-8 px-2">
@@ -156,40 +179,30 @@ export default function CreateTenant() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-        {/* Footer */}
-        <div className="flex justify-end gap-2 mt-4 w-full">
-          <NewButton
-            type="button"
-            variant="outline"
-            size="sm"
-            className="!rounded-lg"
-            onClick={() => {
-              setName('');
-              setShortCode('');
-              setLogo(null);
-              setDescription('');
-              setValidFrom('');
-              setValidTo('');
-              setStatus('Active');
-            }}
-          >
-            &#10005; Reset Form
-          </NewButton>
-          <NewButton
-            type="submit"
-            variant="primary"
-            size="sm"
-            className="!rounded-lg"
-          >
-            <span className="flex items-center mr-2">
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586A2 2 0 0 1 14 3.586l4.414 4.414A2 2 0 0 1 19 9.414V19a2 2 0 0 1-2 2ZM7 5v14h10V9.414L13.586 5H7Z"/></svg>
-            </span>
-            <span className="align-middle">Save Details</span>
-          </NewButton>
-        </div>
-      </form>
-    </div>
+          ),
+        },
+      ],
+    },
+  ];
+
+  function handleReset() {
+    reset();
+  }
+
+  function onSubmit(data: TenantForm) {
+    // TODO: Implement submit logic (API call, etc)
+    alert('Submitted: ' + JSON.stringify(data, null, 2));
+    reset();
+  }
+
+  return (
+    <AdminCreateForm
+      pageTitle="Tenants"
+      sections={sections}
+      onReset={handleReset}
+      onSubmit={handleSubmit(onSubmit)}
+      register={register}
+      errors={errors}
+    />
   );
 }
