@@ -59,11 +59,11 @@ const columns = [
 ];
 
 const navigateToTenant = () =>{
-    router.push('/tenant/create');
+    router.push('/feedback-questions/create');
 }
   return (
     <div className='bg-white h-screen'>
-          <CommonTable title="Feedback Question" columns={columns} data={feedbackQuestions} onClick={navigateToTenant} buttonName='Create New Feedback'/>
+          <CommonTable title="Feedback Question" columns={columns} data={feedbackQuestions} onClick={navigateToTenant} buttonName='+ Create New Feedback'/>
     </div>
   );
 }

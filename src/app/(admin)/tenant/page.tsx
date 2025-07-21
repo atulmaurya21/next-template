@@ -1,6 +1,4 @@
 "use client"
-import NewButton from '@qcVkyc/components/ui/Buttons';
-import Badge from '@qcVkyc/components/ui/Badges';
 import { Edit2 } from 'lucide-react';
 import CommonTable from '../../../components/layout/Table';
 
