@@ -18,8 +18,8 @@ export const AUTH_ENDPOINTS = {
 
 // Admin Endpoints
 export const ADMIN_ENDPOINTS = {
-  // Example:
-  // PROFILE: buildUrl(`api/${API_VERSION}/users/profile`),
+  PROFILE: buildUrl(`api/${API_VERSION}/user/update-profile`),
+  CHANGE_PASSWORD: buildUrl(`api/${API_VERSION}/user/change-password`)
 };
 
 // Customer Endpoints

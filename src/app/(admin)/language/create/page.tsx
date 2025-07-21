@@ -23,11 +23,11 @@ export default function CreateLanguage() {
       </div>
       <form className="w-full max-w-5xl space-y-8">
         {/* Tenant Information */}
-        <div className="rounded-xl shadow bg-gradient-to-r from-[#3c5eff] to-[#6f7cff] p-0.5">
+        <div className="rounded-xl shadow">
           <div className="bg-white rounded-xl p-6">
-            <div className="flex items-center mb-6 px-2 py-1 rounded-t-xl bg-gradient-to-r from-[#3c5eff] to-[#6f7cff]">
-              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M6 22a1 1 0 0 1-1-1v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2a1 1 0 0 1-1 1H6Zm6-9a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
-              <span className="text-white font-semibold ml-2 text-lg">Basic Information</span>
+            <div className="flex items-center mb-6 px-2 py-1 rounded-t-xl">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path fill="#222" d="M6 22a1 1 0 0 1-1-1v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2a1 1 0 0 1-1 1H6Zm6-9a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
+              <span className="text-[#222] font-semibold ml-2 text-xl">Basic Information</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -83,11 +83,11 @@ export default function CreateLanguage() {
           </div>
         </div>
         {/* Validity & Status */}
-        <div className="rounded-xl shadow bg-gradient-to-r from-[#3c5eff] to-[#6f7cff] p-0.5">
+        <div className="rounded-xl shadow">
           <div className="bg-white rounded-xl p-6">
-            <div className="flex items-center mb-6 px-2 py-1 rounded-t-xl bg-gradient-to-r from-[#3c5eff] to-[#6f7cff]">
-              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M19 4h-1V2a1 1 0 0 0-2 0v2H8V2a1 1 0 0 0-2 0v2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10h16v9Zm0-11H4V7a1 1 0 0 1 1-1h1v1a1 1 0 0 0 2 0V6h8v1a1 1 0 0 0 2 0V6h1a1 1 0 0 1 1 1v1Z"/></svg>
-              <span className="text-white font-semibold ml-2 text-lg">Settings & Status</span>
+            <div className="flex items-center mb-6 px-2 py-1 rounded-t-xl">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path fill="#222" d="M19 4h-1V2a1 1 0 0 0-2 0v2H8V2a1 1 0 0 0-2 0v2H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm1 15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10h16v9Zm0-11H4V7a1 1 0 0 1 1-1h1v1a1 1 0 0 0 2 0V6h8v1a1 1 0 0 0 2 0V6h1a1 1 0 0 1 1 1v1Z"/></svg>
+              <span className="text-[#222] font-semibold ml-2 text-xl">Settings & Status</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>

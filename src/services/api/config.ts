@@ -35,7 +35,7 @@ const createAxiosInstance = (): AxiosInstance => {
       }
 
       // Add auth token if exists
-      const token = typeof window !== 'undefined' ? localStorage.getItem('authToken') : null;
+      const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
       
       if (token) {
         newConfig.headers.Authorization = `Bearer ${token}`;
@@ -79,8 +79,11 @@ const createAxiosInstance = (): AxiosInstance => {
         switch (status) {
           case 401:
             // Handle unauthorized (e.g., redirect to login)
-            if (typeof window !== 'undefined') {
-              window.location.href = '/login';
+            // If skipAuthRedirect is set, do not redirect (used for password change flow)
+            if (!(error.config && (error.config as any).skipAuthRedirect)) {
+              if (typeof window !== 'undefined') {
+                window.location.href = '/login';
+              }
             }
             break;
           case 403:

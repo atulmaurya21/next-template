@@ -1,8 +1,12 @@
 'use client';
 import { useState } from 'react';
+import { User } from 'lucide-react';
 import Button from '@qcVkyc/components/ui/Buttons';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ADMIN_ENDPOINTS } from '@qcVkyc/config/apiEndpoints';
+import { httpClient } from '../../../services/api/httpClient';
+import { showSuccessToast } from '../../../utils/toast';
 
 export default function ProfileSettingsPage() {
   // Mock user data (replace with actual API or context)
@@ -47,14 +51,40 @@ export default function ProfileSettingsPage() {
   };
 
   // Save changes
-  const handleSave = () => {
-    setProfile((prev) => ({
-      ...prev,
-      firstName: editFields.firstName,
-      lastName: editFields.lastName,
-      photo: editFields.photoPreview,
-    }));
-    setEditMode(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  // Success state removed; using toast for success message
+
+  const handleSave = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      // Prepare body as per API requirement
+      const body = {
+        firstName: editFields.firstName,
+        lastName: editFields.lastName,
+        profileImage: editFields.photoPreview
+          ? {
+              fileName: editFields.photoFile?.name || 'user.png',
+              fileType: editFields.photoFile?.type || 'image/png',
+              file: editFields.photoPreview, // Already base64 from FileReader
+            }
+          : undefined,
+      };
+      await httpClient.put(ADMIN_ENDPOINTS.PROFILE, body);
+      setProfile((prev) => ({
+        ...prev,
+        firstName: editFields.firstName,
+        lastName: editFields.lastName,
+        photo: editFields.photoPreview,
+      }));
+      showSuccessToast('Profile updated successfully!');
+      setEditMode(false);
+    } catch (err: any) {
+      setError(err?.message || 'Failed to update profile.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   // Cancel edits
@@ -92,17 +122,19 @@ export default function ProfileSettingsPage() {
         <div className="bg-white rounded-xl shadow-md p-6 flex flex-col items-center w-full md:w-1/3">
           <div className="w-32 h-32 rounded-full bg-gray-100 flex items-center justify-center mb-4 border-4 border-white shadow relative overflow-hidden">
             {editMode ? (
-              editFields.photoPreview ? (
-                <Image
-                  src={editFields.photoPreview}
-                  alt="Profile"
-                  width={128}
-                  height={128}
-                  className="rounded-full w-full h-full object-cover"
-                />
-              ) : (
-                <span className="text-4xl text-gray-300">👤</span>
-              )
+              <span onClick={() => document.getElementById('profile-photo-input')?.click()} style={{ cursor: 'pointer' }}>
+                {editFields.photoPreview ? (
+                  <Image
+                    src={editFields.photoPreview}
+                    alt="Profile"
+                    width={128}
+                    height={128}
+                    className="rounded-full w-full h-full object-cover"
+                  />
+                ) : (
+                  <User className="w-16 h-16 text-purple-800" />
+                )}
+              </span>
             ) : profile.photo ? (
               <Image
                 src={profile.photo}
@@ -112,18 +144,18 @@ export default function ProfileSettingsPage() {
                 className="rounded-full w-full h-full object-cover"
               />
             ) : (
-              <span className="text-4xl text-gray-300">👤</span>
+              <User className="w-16 h-16 text-purple-800" />
             )}
             {editMode && (
-              <label className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs text-center py-1 cursor-pointer">
-                Change Photo
+              <>
                 <input
                   type="file"
                   accept="image/*"
                   className="hidden"
+                  id="profile-photo-input"
                   onChange={handlePhotoChange}
                 />
-              </label>
+              </>
             )}
           </div>
           {profile.verified && (
@@ -210,13 +242,14 @@ export default function ProfileSettingsPage() {
             </div>
           </div>
           <div className="flex justify-end gap-2">
+            {error && <div className="text-red-500 text-sm mr-4">{error}</div>}
             {editMode ? (
               <>
-                <Button variant="outline" onClick={handleCancel}>
+                <Button variant="outline" onClick={handleCancel} disabled={loading}>
                   Cancel
                 </Button>
-                <Button variant="primary" onClick={handleSave}>
-                  Save
+                <Button variant="primary" onClick={handleSave} disabled={loading}>
+                  {loading ? 'Saving...' : 'Save'}
                 </Button>
               </>
             ) : (
