@@ -40,7 +40,7 @@ import { useRouter } from 'next/navigation';
 export default function Tenant() {
   const router = useRouter();
   return (
-    <div className="flex flex-col items-center min-h-[70vh] w-full bg-white pt-8">
+    <div className="flex flex-col items-center min-h-screen w-full bg-white pt-8">
       <h1 className="text-3xl font-bold text-[#2f4cdd] mb-2">Tenants</h1>
       <div className="w-full flex justify-end max-w-4xl mb-6">
         <NewButton
