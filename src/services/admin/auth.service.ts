@@ -1,42 +1,7 @@
 import { AUTH_ENDPOINTS } from '@qcVkyc/config/apiEndpoints';
 import { httpClient } from '../api';
 import { LoginCredentials, UserData } from '@qcVkyc/types/auth.types';
-// export interface LoginCredentials {
-//   username: string;
-//   password: string;
-// }
 
-// export interface UserData {
-//   id: string;
-//   username: string;
-//   email: string;
-//   roles: string[];
-// }
-
-// interface TokenData {
-//   type: string;
-//   accessToken: string;
-//   accessTokenExpiresAt: string;
-//   refreshToken: string;
-//   refreshTokenExpiresAt: string;
-//   id: string;
-//   username: string;
-//   email: string;
-//   roles: string[];
-// }
-
-// interface AuthResponse {
-//   status: string;
-//   statusCode: number;
-//   message: string;
-//   data: TokenData;
-//   requestId: string;
-//   timestamp: string;
-// }
-
-/**
- * Stores tokens in localStorage
- */
 function setTokens(accessToken: string, refreshToken?: string) {  
   try {
     localStorage.setItem('accessToken', accessToken);    
