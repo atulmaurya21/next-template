@@ -1,5 +1,8 @@
 'use client';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { User } from 'lucide-react';
 import Button from '@qcVkyc/components/ui/Buttons';
 import Image from 'next/image';
@@ -27,6 +30,13 @@ export default function ProfileSettingsPage() {
     photo: '',
   });
   const [editMode, setEditMode] = useState(false);
+const [editFields, setEditFields] = useState({
+  firstName: profile.firstName,
+  lastName: profile.lastName,
+  photo: profile.photo,
+  photoFile: null as File | null,
+  photoPreview: profile.photo || '',
+});
   const [photoPreview, setPhotoPreview] = useState(profile.photo || '');
   const [photoFile, setPhotoFile] = useState<File | null>(null);
 
@@ -174,7 +184,7 @@ export default function ProfileSettingsPage() {
         <div className="bg-white rounded-xl shadow-md p-6 flex-1">
           <h2 className="text-xl font-semibold mb-4">Personal Information</h2>
           <p className="text-gray-500 text-sm mb-4">Update your personal details here</p>
-          <form onSubmit={handleSubmit(onSave)} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <form onSubmit={handleSubmit(handleSave)} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div>
               <label className="block text-sm font-medium mb-1">First Name</label>
               {editMode ? (

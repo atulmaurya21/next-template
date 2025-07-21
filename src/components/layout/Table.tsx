@@ -13,9 +13,12 @@ type CommonTableProps = {
   readonly columns: Column[];
   readonly data: Record<string, any>[];
   readonly onClick : () => void;
+  readonly customCellRenderers?: {
+    [accessor: string]: (item: Record<string, any>, idx: number) => React.ReactNode;
+  };
 };
 
-export default function CommonTable({ title, columns, data, onClick, buttonName }: CommonTableProps) {
+export default function CommonTable({ title, columns, data, onClick, buttonName, customCellRenderers }: CommonTableProps) {
   
 
   return (
@@ -50,8 +53,9 @@ export default function CommonTable({ title, columns, data, onClick, buttonName 
 
                 {columns?.map((col) => {
                   let cellContent;
-
-                  if (col.accessor === 'status') {
+                  if (customCellRenderers && customCellRenderers[col.accessor]) {
+                    cellContent = customCellRenderers[col.accessor](item, idx);
+                  } else if (col.accessor === 'status') {
                     const isActive = item[col.accessor] === 'Active';
                     cellContent = isActive ? (
                       <Badge className="bg-[#2f4cdd] text-white px-4 py-1 rounded-full text-xs">Active</Badge>
