@@ -1,6 +1,7 @@
 import { AUTH_ENDPOINTS } from '@qcVkyc/config/apiEndpoints';
 import { httpClient } from '../api';
 import { LoginCredentials, UserData } from '@qcVkyc/types/auth.types';
+import { showErrorToast } from '@qcVkyc/utils/toast';
 
 function setTokens(accessToken: string, refreshToken?: string) {  
   try {
@@ -9,13 +10,9 @@ function setTokens(accessToken: string, refreshToken?: string) {
       localStorage.setItem('refreshToken', refreshToken);
     }
     
-    // Verify tokens were stored
-    const storedAccessToken = localStorage.getItem('accessToken');
-    const storedRefreshToken = localStorage.getItem('refreshToken');
-    
   } catch (error) {
     console.error('Error storing tokens:', error);
-    throw new Error('Failed to store authentication tokens');
+    showErrorToast('Failed to store authentication tokens');
   }
 }
 
@@ -87,16 +84,16 @@ async function login(credentials: LoginCredentials): Promise<{
       credentials,
       {
         skipAuth: true,
-        validateStatus: (status) => status < 500, 
+        validateStatus: (status:number) => status < 500, 
       }
     );
 
     if (!response || !response.data) {
-      throw new Error('Invalid response from server');
+      showErrorToast('Invalid response from server');
     }
 
     if (!response.data || response.status !== 'SUCCESS' || !response.data) {
-      throw new Error(response.data?.message || 'Login failed: Invalid response from server');
+      showErrorToast(response.data?.message || 'Login failed: Invalid response from server');
     }
 
     // Extract data from the nested response structure
@@ -111,7 +108,7 @@ async function login(credentials: LoginCredentials): Promise<{
     } = responseData;
 
     if (!accessToken) {
-      throw new Error('No access token in response');
+      showErrorToast('No access token in response');
     }
 
     // Prepare user data for storage
@@ -143,18 +140,18 @@ async function login(credentials: LoginCredentials): Promise<{
       const { status, data } = error.response;
 
       if (status === 401) {
-        errorMessage = 'Invalid username or password';
+        showErrorToast('Invalid username or password')
       } else if (status === 400 && data?.message) {
-        errorMessage = data.message;
+        showErrorToast(data.message);
       } else if (status >= 500) {
-        errorMessage = 'Server error. Please try again later.';
+        showErrorToast('Server error. Please try again later.');
       } else if (data?.message) {
-        errorMessage = data.message;
+        showErrorToast(data.message);
       }
     } else if (error.message === 'Network Error') {
-      errorMessage = 'Unable to connect to the server. Please check your internet connection.';
+      showErrorToast('Unable to connect to the server. Please check your internet connection.');
     } else if (error.message) {
-      errorMessage = error.message;
+      showErrorToast(error.message);
     }
 
     return {

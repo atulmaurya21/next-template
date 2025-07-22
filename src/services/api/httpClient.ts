@@ -3,7 +3,7 @@ import { api } from './config';
 import { IHttpClient, ApiError, ApiResponse } from '@qcVkyc/types';
 
 // Extend RequestConfig to allow skipAuthRedirect for special cases like password change
-export interface RequestConfig {
+interface RequestConfig {
   headers?: Record<string, string>;
   skipAuthRedirect?: boolean;
   [key: string]: any;
@@ -223,3 +223,5 @@ class HttpClient implements IHttpClient {
 }
 
 export const httpClient = new HttpClient();
+
+export type { RequestConfig };

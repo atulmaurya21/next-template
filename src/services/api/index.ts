@@ -2,5 +2,5 @@
 export * from '@qcVkyc/types';
 
 // Export API specific implementations
-export * from './config';
-export * from './httpClient';
+export { api } from './config';
+export { httpClient, type RequestConfig } from './httpClient';
