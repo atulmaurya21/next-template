@@ -1,6 +1,5 @@
 'use client';
 
-
 import { Card, CardContent, CardHeader, CardTitle } from '@qcVkyc/components/ui/Cards';
 import Button from '@qcVkyc/components/ui/Buttons';
 import {
@@ -14,14 +13,13 @@ import { useEffect, useState } from 'react';
 import ChangePasswordModal from '@qcVkyc/components/ui/ChangePasswordDialog';
 import Avatar, { AvatarFallback } from '@qcVkyc/components/ui/AvatarIcon';
 import Badge from '@qcVkyc/components/ui/Badges';
-import { SidebarTrigger, useSidebar } from '@qcVkyc/components/ui/SidebarComponent';
-// import { authService } from '@qcVkyc/services';
-import toast from 'react-hot-toast';
+import { useSidebar } from '@qcVkyc/components/ui/SidebarComponent';
 import { useRouter } from 'next/navigation';
 import { showSuccessToast } from '@qcVkyc/utils/toast';
 import { authService } from '@qcVkyc/services/admin';
+import AdminLayout from '@qcVkyc/components/layout/AdminLayout';
 
-export default function DashboardPage() {
+function DashboardContent() {
   const router = useRouter();
   const { toggleSidebar } = useSidebar();
   const [userName, setUserName] = useState('');
@@ -238,5 +236,13 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <AdminLayout>
+      <DashboardContent />
+    </AdminLayout>
   );
 }

@@ -1,21 +1,12 @@
-"use client"
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import AdminCreateForm from '@qcVkyc/components/layout/AdminCreateForm';
+"use client";
+
 import React from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { tenantSchema, TenantForm } from '@qcVkyc/schemas/form.schema';
 
-const tenantSchema = z.object({
-  name: z.string().min(1, 'Name is required').max(50, 'Max 50 characters'),
-  shortCode: z.string().min(1, 'Short Code is required').max(10, 'Max 10 characters'),
-  // logo: z.any().optional(), // File uploads require Controller, handled separately
-  description: z.string().max(500, 'Max 500 characters').optional(),
-  validFrom: z.string().optional(),
-  validTo: z.string().optional(),
-  status: z.string(),
-});
-
-type TenantForm = z.infer<typeof tenantSchema>;
+import AdminForm from '@qcVkyc/components/layout/AdminForm';
+import AdminLayout from '@qcVkyc/components/layout/AdminLayout'; 
 
 export default function CreateTenant() {
   const {
@@ -51,10 +42,17 @@ export default function CreateTenant() {
       fields: [
         { id: 'validFrom', label: 'Valid From', type: 'datetime-local', required: false },
         { id: 'validTo', label: 'Valid To', type: 'datetime-local', required: false },
-        { id: 'status', label: 'Status', type: 'select', required: true, options: [
-          { value: 'Active', label: 'Active' },
-          { value: 'Inactive', label: 'Inactive' },
-        ] },
+        {
+          id: 'status',
+          label: 'Status',
+          type: 'select',
+          as: 'select' as const,
+          required: true,
+          options: [
+            { value: 'Active', label: 'Active' },
+            { value: 'Inactive', label: 'Inactive' },
+          ],
+        },
       ],
     },
   ];
@@ -64,19 +62,22 @@ export default function CreateTenant() {
   }
 
   function onSubmit(data: TenantForm) {
-    // TODO: Implement submit logic (API call, etc)
     alert('Submitted: ' + JSON.stringify(data, null, 2));
     reset();
   }
 
   return (
-    <AdminCreateForm
-      pageTitle="Tenants"
-      sections={sections}
-      onReset={handleReset}
-      onSubmit={handleSubmit(onSubmit)}
-      register={register}
-      errors={errors}
-    />
+    <AdminLayout>
+      <div className="p-6">
+        <AdminForm
+          pageTitle="Tenants"
+          sections={sections}
+          onReset={handleReset}
+          onSubmit={handleSubmit(onSubmit)}
+          register={register}
+          errors={errors}
+        />
+      </div>
+    </AdminLayout>
   );
 }
