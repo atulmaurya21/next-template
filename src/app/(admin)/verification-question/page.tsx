@@ -5,7 +5,7 @@ import { FaEdit, FaTrash } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 
-const Page = () => {
+const VerificationQuestionPage = () => {
   const router = useRouter();
 
   const verificationquestions = [
@@ -73,4 +73,4 @@ const Page = () => {
   );
 };
 
-export default Page;
+export default VerificationQuestionPage;
