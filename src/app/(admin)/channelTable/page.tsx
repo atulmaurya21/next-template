@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 import CommonTable from '@qcVkyc/components/layout/Table';
-import Badge from '@qcVkyc/components/ui/Badges';
 
 const rawChannels = [
   {
@@ -61,7 +60,7 @@ export default function ChannelList() {
   ];
 
   const handleCreate = () => {
-    router.push('/channels/create');
+    router.push('/channelTable/create');
   };
 
   return (
