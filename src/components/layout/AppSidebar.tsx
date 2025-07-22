@@ -1,15 +1,5 @@
 import { useState, useEffect } from 'react';
-
-
-import {
-  LayoutDashboard,
-  
-  Users,
-  ChevronDown,
-  Server,
- 
-  Globe,
-} from 'lucide-react';
+import { LayoutDashboard, Users, ChevronDown, Server, Globe } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -18,19 +8,15 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
- 
   SidebarHeader,
   SidebarMenu,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from '../ui/SidebarComponent';
 
 export default function AppSidebar() {
-  const [adminOpen, setAdminOpen] = useState(false);
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
+  const [adminOpen, setAdminOpen] = useState(false);
 
   useEffect(() => {
     const name = localStorage.getItem('userName') || 'user';
@@ -45,6 +31,7 @@ export default function AppSidebar() {
 
   return (
     <Sidebar>
+      {/* Header with Logo */}
       <SidebarHeader className="p-4">
         <Link href="/" className="flex items-center">
           <Image
@@ -57,64 +44,60 @@ export default function AppSidebar() {
         </Link>
       </SidebarHeader>
 
+      {/* Sidebar Content */}
       <SidebarContent>
-        {/* Dashboard */}
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
+              {/* Dashboard */}
               <SidebarMenuItem>
                 <Link
                   href="/dashboard"
-                  className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   <span>Dashboard</span>
                 </Link>
               </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
 
-        {/* Admin Group */}
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuSub>
-                <SidebarMenuSubButton onClick={() => setAdminOpen((prev) => !prev)}>
+              <SidebarMenuItem>
+                <div
+                  onClick={() => setAdminOpen(!adminOpen)}
+                  className="cursor-pointer group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                >
                   <Users className="w-4 h-4" />
                   <span>Admin</span>
-                  <ChevronDown className={`ml-auto w-4 h-4 transition-transform duration-200 ${adminOpen ? 'rotate-180' : ''}`} />
-                </SidebarMenuSubButton>
+                  <ChevronDown
+                    className={`ml-auto h-4 w-4 transition-transform ${
+                      adminOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </div>
                 {adminOpen && (
-                  <>
-                    <SidebarMenuSubItem>
-                      <Link
-                        href="/language"
-                        className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      >
-                        <Globe className="w-4 h-4" />
-                        <span>Language</span>
-                      </Link>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <Link
-                        href="/tenant"
-                        className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      >
-                        <Server className="w-4 h-4" />
-                        <span>Tenants</span>
-                      </Link>
-                    </SidebarMenuSubItem>
-                  </>
+                  <div className="ml-6 mt-1 space-y-1">
+                    <Link
+                      href="/tenant"
+                      className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    >
+                      <Server className="w-4 h-4" />
+                      <span>Tenant</span>
+                    </Link>
+                    <Link
+                      href="/language"
+                      className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    >
+                      <Globe className="w-4 h-4" />
+                      <span>Language</span>
+                    </Link>
+                  </div>
                 )}
-              </SidebarMenuSub>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-        
       </SidebarContent>
 
+      {/* Sidebar Footer with User Info */}
       <SidebarFooter className="p-4">
         <SidebarMenu>
           <SidebarMenuItem>

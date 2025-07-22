@@ -1,21 +1,11 @@
-"use client"
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import AdminCreateForm from '@qcVkyc/components/layout/AdminCreateForm';
+"use client";
+
 import React from 'react';
-
-const languageSchema = z.object({
-  name: z.string().min(1, 'Name is required').max(10, 'Max 10 characters'),
-  shortCode: z.string().min(1, 'Short Code is required').max(10, 'Max 10 characters'),
-  unicodeName: z.string().optional(),
-  description: z.string().max(500, 'Max 500 characters').optional(),
-  isDefault: z.string(),
-  status: z.string(),
-});
-
-type LanguageForm = z.infer<typeof languageSchema>;
-
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import AdminForm from '@qcVkyc/components/layout/AdminForm';
+import AdminLayout from '@qcVkyc/components/layout/AdminLayout';
+import { languageSchema, LanguageForm } from '@qcVkyc/schemas/form.schema';
 export default function CreateLanguage() {
   const {
     register,
@@ -34,7 +24,6 @@ export default function CreateLanguage() {
     },
   });
 
-  // Section definitions for AdminCreateForm
   const sections = [
     {
       title: 'Basic Information',
@@ -102,19 +91,22 @@ export default function CreateLanguage() {
   }
 
   function onSubmit(data: LanguageForm) {
-    // TODO: Implement submit logic (API call, etc)
     alert('Submitted: ' + JSON.stringify(data, null, 2));
     reset();
   }
 
   return (
-    <AdminCreateForm
-      pageTitle="Language Management"
-      sections={sections}
-      onReset={handleReset}
-      onSubmit={handleSubmit(onSubmit)}
-      register={register}
-      errors={errors}
-    />
+    <AdminLayout>
+      <div className="p-6">
+        <AdminForm
+          pageTitle="Language Management"
+          sections={sections}
+          onReset={handleReset}
+          onSubmit={handleSubmit(onSubmit)}
+          register={register}
+          errors={errors}
+        />
+      </div>
+    </AdminLayout>
   );
 }

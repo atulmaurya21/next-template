@@ -1,3 +1,5 @@
+import build from "next/dist/build";
+
 // API Configuration
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || '';
 const API_VERSION = 'v1';
@@ -19,7 +21,9 @@ export const AUTH_ENDPOINTS = {
 // Admin Endpoints
 export const ADMIN_ENDPOINTS = {
   PROFILE: buildUrl(`api/${API_VERSION}/user/update-profile`),
-  CHANGE_PASSWORD: buildUrl(`api/${API_VERSION}/user/change-password`)
+  CHANGE_PASSWORD: buildUrl(`api/${API_VERSION}/user/change-password`),
+  LANGUAGE_LIST: buildUrl(`api/${API_VERSION}/languages`),
+  TENANT_LIST: buildUrl(`api/${API_VERSION}/tenants`)
 };
 
 // Customer Endpoints
