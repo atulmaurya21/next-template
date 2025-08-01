@@ -160,3 +160,7 @@ button {
     color: #e5e7eb;
   }
 }
+
+.btn-action {
+  @apply flex items-center gap-2 px-3 py-2 border rounded-md bg-white hover:bg-gray-100 text-sm;
+}
